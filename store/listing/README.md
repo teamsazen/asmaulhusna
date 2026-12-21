@@ -22,7 +22,7 @@ cp out/feature-graphic.png ../playstore/feature_graphic.png
 ```
 
 The last step builds the README icon from `store/app_icon.png` and creates
-the rounded banner and joined screenshot row from the Play Store uploads.
+the rounded banner and two rows of four screenshots from the Play Store uploads.
 
 The eight uploads are 1620 × 2880 RGB PNGs, in order. Use `index.html#s3` to
 inspect a panel. `./prepare.sh --photos` also builds the older photo frames

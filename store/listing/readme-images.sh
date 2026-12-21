@@ -1,5 +1,5 @@
 #!/bin/sh
-# GitHub strips CSS. Round only the outer corners of the joined screenshot row.
+# GitHub strips CSS. Round only the outer corners of each four-shot row.
 # The full-size Play Store uploads stay square.
 set -eu
 cd "$(dirname "$0")/../.."
@@ -18,8 +18,8 @@ magick store/playstore/feature_graphic.png \
 for i in 01 02 03 04 05 06 07 08; do
   # Extend the mask beyond the inner edges so every seam stays opaque.
   case "$i" in
-    01) corners="0,0 387,639" ;;
-    08) corners="-28,0 359,639" ;;
+    01|05) corners="0,0 387,639" ;;
+    04|08) corners="-28,0 359,639" ;;
     *)  magick "store/playstore/$i.png" -resize 360x640 -strip "$out/row/$i.png"
         continue ;;
   esac
