@@ -59,6 +59,8 @@ section::before {
 }
 #s7 .phone { --angle: -4deg; --width: 1260px; }
 #s8 .phone { --width: 1190px; --offset: -14px; --top: 416px; }
+/* The last panel closes the panorama: nothing runs off its right edge. */
+#s8 { background-image: url(sky-end.svg); }
 
 /* The wide Play graphic uses the same sky and lettering as the phone panels. */
 .fg:not(:target) { display: none; }
