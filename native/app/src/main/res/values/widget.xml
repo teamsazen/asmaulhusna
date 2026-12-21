@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The Name of the day widget; values-night has the dark colours. -->
 <resources>
-    <color name="widget_background">#EDE5D5</color>
-    <color name="widget_glow">#F8F4EC</color>
-    <color name="widget_gold">#86622B</color>
-    <color name="widget_text">#1A1712</color>
-    <color name="widget_muted">#6F675B</color>
+    <color name="widget_background">#EDF2FC</color>
+    <color name="widget_glow">#FFFCF5</color>
+    <color name="widget_accent">#102D9C</color>
+    <color name="widget_text">#10204A</color>
+    <color name="widget_muted">#465776</color>
     <dimen name="widget_radius">20dp</dimen>
     <string name="widget_description">Today\'s Name, in Arabic with its meaning. Changes every day.</string>
 </resources>

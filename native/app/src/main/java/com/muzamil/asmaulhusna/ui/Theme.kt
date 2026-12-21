@@ -17,12 +17,7 @@ import androidx.compose.ui.unit.sp
 import com.muzamil.asmaulhusna.R
 import kotlin.math.min
 
-/**
- * Every colour the app paints with. One accent, locked: bronze-gold. It marks the
- * sacred text, the active state and the primary action. Neutrals carry the rest, and
- * the [hero] surface (the colour of the app icon: warm sand in light, ink in dark) is
- * the brand moment. [logoInk] is the gold drawn on it.
- */
+/** Screen colours, including the featured surface and its foreground colours. */
 @Immutable
 data class Palette(
     val dark: Boolean,
@@ -41,51 +36,54 @@ data class Palette(
     val hero: Color,
     val onHero: Color,
     val heroMuted: Color,
-    val logoInk: Color,
-    val logoBackground: Color,
+    val teal: Color,
+    val gold: Color,
+    val banner: Color,
+    val onBanner: Color = Color(0xFFFFFCF5),
+    val bannerGold: Color = Color(0xFFFFD587),
 ) {
-    val gold get() = accent
-
     companion object {
         val Light = Palette(
             dark = false,
-            background = Color(0xFFF6F3EC),
             surface = Color(0xFFFFFFFF),
-            surfaceRaised = Color(0xFFECE7DC),
-            border = Color(0xFFE6E0D4),
-            accent = Color(0xFF86622B),
             onAccent = Color(0xFFFFFFFF),
-            accentDeep = Color(0xFFF3EADB),
-            title = Color(0xFF1A1712),
-            body = Color(0xFF4A453D),
-            muted = Color(0xFF7A7368),
-            faint = Color(0xFFA9A195),
-            shadow = Color(0x141A1712),
-            hero = Color(0xFFEDE5D5),
-            onHero = Color(0xFF1A1712),
-            heroMuted = Color(0xFF6F675B),
-            logoInk = Color(0xFF86622B),
-            logoBackground = Color(0xFFF4EEE2),
+            background = Color(0xFFF7F4EF),
+            surfaceRaised = Color(0xFFE5E9F3),
+            border = Color(0xFFD8DFED),
+            accent = Color(0xFF102D9C),
+            accentDeep = Color(0xFFE4EEFF),
+            title = Color(0xFF10204A),
+            body = Color(0xFF34456A),
+            muted = Color(0xFF51607A),
+            faint = Color(0xFF6A7794),
+            shadow = Color(0x16102D64),
+            banner = Color(0xFF102D94),
+            hero = Color(0xFFEDF2FC),
+            onHero = Color(0xFF10204A),
+            heroMuted = Color(0xFF465776),
+            teal = Color(0xFF006E78),
+            gold = Color(0xFFAE6A0B),
         )
         val Dark = Palette(
             dark = true,
-            background = Color(0xFF0A0E12),
-            surface = Color(0xFF151B21),
-            surfaceRaised = Color(0xFF1F272E),
-            border = Color(0xFF262F37),
-            accent = Color(0xFFD9BC89),
-            onAccent = Color(0xFF14100A),
-            accentDeep = Color(0xFF2A241A),
-            title = Color(0xFFF4F1EA),
-            body = Color(0xFFC9C4BA),
-            muted = Color(0xFF9A958B),
-            faint = Color(0xFF6B675F),
-            shadow = Color(0x00000000),
-            hero = Color(0xFF16202A),
-            onHero = Color(0xFFF7F3EA),
-            heroMuted = Color(0xFFA9B2B9),
-            logoInk = Color(0xFFD9BC89),
-            logoBackground = Color(0xFF101820),
+            shadow = Color(0x00081024),
+            background = Color(0xFF080F22),
+            surface = Color(0xFF121F3D),
+            surfaceRaised = Color(0xFF192849),
+            border = Color(0xFF2B4168),
+            accent = Color(0xFFA9C6FF),
+            onAccent = Color(0xFF081638),
+            accentDeep = Color(0xFF233965),
+            title = Color(0xFFFFFAF0),
+            body = Color(0xFFDAE3F8),
+            muted = Color(0xFFB0C1DE),
+            faint = Color(0xFF91A6CA),
+            banner = Color(0xFF19368D),
+            hero = Color(0xFF121F3D),
+            onHero = Color(0xFFFFFCF5),
+            heroMuted = Color(0xFFD3E4FF),
+            teal = Color(0xFF6ADBDD),
+            gold = Color(0xFFFFD083),
         )
     }
 }

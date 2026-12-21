@@ -2,7 +2,6 @@ package com.muzamil.asmaulhusna.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -36,7 +35,6 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -59,13 +57,12 @@ import com.muzamil.asmaulhusna.Toast
 import com.muzamil.asmaulhusna.data.Settings
 import com.muzamil.asmaulhusna.data.ThemeMode
 import com.muzamil.asmaulhusna.ui.AppIcon
-import com.muzamil.asmaulhusna.ui.AppLogo
-import com.muzamil.asmaulhusna.ui.AppRadius
 import com.muzamil.asmaulhusna.ui.AppSlider
 import com.muzamil.asmaulhusna.ui.AppSwitch
 import com.muzamil.asmaulhusna.ui.Card
 import com.muzamil.asmaulhusna.ui.CircleButton
 import com.muzamil.asmaulhusna.ui.GlassBar
+import com.muzamil.asmaulhusna.ui.FitTxt
 import com.muzamil.asmaulhusna.ui.Glyph
 import com.muzamil.asmaulhusna.ui.GroupedSection
 import com.muzamil.asmaulhusna.ui.IconTile
@@ -123,7 +120,7 @@ fun SettingsScreen() {
             item { AppearanceSection(); gap() }
             item { ReminderSection(); gap() }
             item {
-                GroupedSection("Show on cards", rows = listOf(
+                GroupedSection("Name display", rows = listOf(
                     { SwitchRow("Transliteration", "Ar-Rahman", false, Settings.showTransliteration, Settings::setShowTransliteration) },
                     { SwitchRow("English meaning", "The Most Merciful", false, Settings.showEnglish, Settings::setShowEnglish) },
                     { SwitchRow("Urdu meaning", "بہت رحم کرنے والا", true, Settings.showUrdu, Settings::setShowUrdu) },
@@ -134,7 +131,7 @@ fun SettingsScreen() {
                 GroupedSection("Arabic text size", rows = listOf(
                     {
                         Box(Modifier.fillMaxWidth().height(84.dp), contentAlignment = Alignment.Center) {
-                            Txt("الرَّحْمٰنُ", arabicStyle((32 * Settings.arabicScale).sp, p.title))
+                            Txt("الرَّحْمٰنُ", arabicStyle((32 * Settings.arabicScale).sp, p.accent))
                         }
                     },
                     {
@@ -192,7 +189,7 @@ fun SettingsScreen() {
     }
 }
 
-/** Appearance: the theme (System, Light, Dark) and the launcher icon (Dark, Light, Emerald, Gold) in one card. */
+/** Appearance: the theme (System, Light, Dark) and the launcher icon (Default, Light, Emerald, Gold) in one card. */
 @Composable
 private fun AppearanceSection() {
     val p = palette
@@ -221,29 +218,18 @@ private fun AppearanceSection() {
             Box(Modifier.padding(start = 16.dp).fillMaxWidth().height(.5.dp).background(p.border))
             Column(Modifier.padding(start = 6.dp, end = 6.dp, top = 14.dp, bottom = 14.dp)) {
                 Txt("App icon", style(15.5.sp, p.title, FontWeight.SemiBold), Modifier.padding(start = 10.dp, bottom = 8.dp))
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                    for (icon in LauncherIcon.entries) {
-                        val selected = icon == current
-                        Column(
-                            Modifier.clip(RoundedCornerShape(AppRadius.tile)).rowButton {
-                                if (!selected) {
-                                    LauncherIcon.pending = icon
-                                    current = icon
-                                    Toast.show("${icon.name} icon: it changes when you leave the app")
-                                }
-                            }.padding(horizontal = 4.dp, vertical = 6.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                        ) {
-                            Box(
-                                Modifier.size(62.dp).clip(RoundedCornerShape(20.dp))
-                                    .background(if (selected) p.accent else Color.Transparent).padding(3.dp)
-                                    .clip(RoundedCornerShape(17.dp)).background(p.surface).padding(3.dp),
-                                contentAlignment = Alignment.Center,
-                            ) { AppLogo(50.dp, 14.dp, bg = icon.background, ink = icon.ink) }
-                            Spacer(Modifier.height(8.dp))
-                            Txt(icon.name, style(13.5.sp, if (selected) p.title else p.muted, if (selected) FontWeight.Bold else FontWeight.Medium))
-                        }
-                    }
+                SegmentedControl(
+                    LauncherIcon.entries, current, { icon ->
+                        LauncherIcon.pending = icon
+                        current = icon
+                        Toast.show("${icon.label} icon: it changes when you leave the app")
+                    },
+                    background = p.background, thumb = p.accentDeep,
+                ) { icon, selected ->
+                    FitTxt(
+                        icon.label,
+                        style(13.5.sp, if (selected) p.accent else p.muted, if (selected) FontWeight.Bold else FontWeight.Medium),
+                    )
                 }
                 Spacer(Modifier.height(10.dp))
                 Txt(

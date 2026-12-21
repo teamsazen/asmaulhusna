@@ -19,7 +19,7 @@
         android:layout_height="16dp"
         android:importantForAccessibility="no"
         android:scaleType="centerInside"
-        android:tint="@color/widget_gold" />
+        android:tint="@color/widget_accent" />
 
     <ImageView
         android:id="@+id/widget_arabic"
@@ -27,7 +27,7 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:scaleType="centerInside"
-        android:tint="@color/widget_gold" />
+        android:tint="@color/widget_accent" />
 
     <ImageView
         android:id="@+id/widget_transliteration"

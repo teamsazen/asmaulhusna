@@ -3,26 +3,21 @@ package com.muzamil.asmaulhusna
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.LinearGradient
-import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.RadialGradient
 import android.graphics.Rect
-import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.ColorUtils
 import com.muzamil.asmaulhusna.data.DivineName
 import com.muzamil.asmaulhusna.ui.Palette
-import com.muzamil.asmaulhusna.ui.wordmarkPath
 
 /**
  * A Name as a picture to share (WhatsApp, Instagram…): 1080 × 1350 (4:5), in the
- * colours of the app's hero for the given [Palette]. The Arabic sits in the app icon's
+ * colours of the app's hero for the given [Palette]. The Arabic sits in a
  * double ring, with the transliteration, English and Urdu meanings below and the
  * website at the foot. Drawn with android.graphics so it needs no screen.
  */
@@ -36,7 +31,7 @@ object NameImage {
         val fonts = Fonts(context)
         val w = WIDTH.toFloat()
 
-        // Background: the hero colour, brighter toward the Arabic, like the icon.
+        // Background: the hero colour, brighter toward the Arabic.
         c.drawRect(0f, 0f, w, HEIGHT.toFloat(), Paint().apply {
             shader = RadialGradient(
                 w / 2, 560f, 1050f,
@@ -45,20 +40,18 @@ object NameImage {
             )
         })
 
-        // Brand row: logo, app name, and the Name's number on the right.
-        drawLogo(c, RectF(72f, 72f, 168f, 168f), p)
-        c.drawText("99 Names", 192f, 114f, text(fonts.bold, 40f, p.onHero, Paint.Align.LEFT))
-        c.drawText("Asmaul Husna", 192f, 156f, text(fonts.regular, 29f, p.heroMuted, Paint.Align.LEFT))
+        c.drawText("99 Names", 72f, 114f, text(fonts.bold, 40f, p.onHero, Paint.Align.LEFT))
+        c.drawText("Asmaul Husna", 72f, 156f, text(fonts.regular, 29f, p.heroMuted, Paint.Align.LEFT))
         c.drawText("${name.number} of 99", w - 72f, 136f, text(fonts.semibold, 32f, p.heroMuted, Paint.Align.RIGHT))
 
-        // The Arabic, glowing inside the icon's fine double ring.
+        // The Arabic, glowing inside a fine double ring.
         val cy = 590f
         c.drawCircle(w / 2, cy, 360f, Paint().apply {
-            shader = RadialGradient(w / 2, cy, 360f, intArrayOf(p.logoInk.copy(alpha = .22f).toArgb(), 0), null, Shader.TileMode.CLAMP)
+            shader = RadialGradient(w / 2, cy, 360f, intArrayOf(p.accent.copy(alpha = .22f).toArgb(), 0), null, Shader.TileMode.CLAMP)
         })
-        c.drawCircle(w / 2, cy, 300f, ring(p.logoInk, .5f, 3f))
-        c.drawCircle(w / 2, cy, 284f, ring(p.logoInk, .18f, 1.5f))
-        val arabic = fit(text(fonts.arabic, 210f, p.logoInk), name.arabic, 470f)
+        c.drawCircle(w / 2, cy, 300f, ring(p.teal, .5f, 3f))
+        c.drawCircle(w / 2, cy, 284f, ring(p.teal, .18f, 1.5f))
+        val arabic = fit(text(fonts.arabic, 210f, p.accent), name.arabic, 470f)
         drawCentred(c, name.arabic, w / 2, cy, arabic)
 
         // Transliteration, English and Urdu.
@@ -67,38 +60,9 @@ object NameImage {
         drawCentred(c, name.urdu, w / 2, 1158f, fit(text(fonts.urdu, 60f, p.onHero), name.urdu, w - 200f))
 
         // Foot: a short gold rule and the website.
-        c.drawRect(w / 2 - 28f, 1232f, w / 2 + 28f, 1235f, Paint().apply { color = p.logoInk.copy(alpha = .7f).toArgb() })
+        c.drawRect(w / 2 - 28f, 1232f, w / 2 + 28f, 1235f, Paint().apply { color = p.gold.copy(alpha = .7f).toArgb() })
         c.drawText("99.teamsazen.com", w / 2, 1286f, text(fonts.semibold, 30f, p.heroMuted))
         return bitmap
-    }
-
-    /** The app icon ("Glow"), as AppLogo draws it. */
-    private fun drawLogo(c: Canvas, r: RectF, p: Palette) {
-        val s = r.width()
-        c.save()
-        c.clipPath(android.graphics.Path().apply { addRoundRect(r, s * .22f, s * .22f, android.graphics.Path.Direction.CW) })
-        c.drawRect(r, Paint().apply {
-            shader = RadialGradient(
-                r.centerX(), r.top + s * .44f, s * .74f,
-                intArrayOf(shade(p.logoBackground, .08f), p.logoBackground.toArgb(), shade(p.logoBackground, -.035f)),
-                floatArrayOf(0f, .62f, 1f), Shader.TileMode.CLAMP,
-            )
-        })
-        c.translate(r.left, r.top)
-        c.scale(s / 256f, s / 256f)
-        c.drawCircle(128f, 128f, 100f, ring(p.logoInk, .5f, 2.2f))
-        c.drawCircle(128f, 128f, 93f, ring(p.logoInk, .18f, 1f))
-        val mark = wordmarkPath().asAndroidPath().apply {
-            transform(Matrix().apply { setScale(.8f, .8f, 128f, 128f) })
-        }
-        c.drawPath(mark, Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            shader = LinearGradient(
-                0f, 60f, 0f, 200f,
-                intArrayOf(shade(p.logoInk, .12f), p.logoInk.toArgb(), shade(p.logoInk, -.12f)),
-                floatArrayOf(0f, .5f, 1f), Shader.TileMode.CLAMP,
-            )
-        })
-        c.restore()
     }
 
     private class Fonts(val ctx: Context) {

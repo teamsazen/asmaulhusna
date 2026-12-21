@@ -32,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
@@ -57,6 +58,7 @@ import com.muzamil.asmaulhusna.ui.Reveal
 import com.muzamil.asmaulhusna.ui.glow
 import com.muzamil.asmaulhusna.ui.Swap
 import com.muzamil.asmaulhusna.ui.FitTxt
+import com.muzamil.asmaulhusna.ui.Tulips
 import com.muzamil.asmaulhusna.ui.Txt
 import com.muzamil.asmaulhusna.ui.arabicStyle
 import com.muzamil.asmaulhusna.ui.palette
@@ -136,7 +138,7 @@ fun NameScreen(route: Route.Name) {
     }
 }
 
-/** "12 of 99" with a thin gold bar; the number rolls as you swipe. */
+/** "12 of 99" with a thin progress bar; the number rolls as you swipe. */
 @Composable
 private fun Progress(number: Int) {
     val p = palette
@@ -147,7 +149,7 @@ private fun Progress(number: Int) {
         }
         Spacer(Modifier.height(6.dp))
         Box(Modifier.width(64.dp).height(3.dp).clip(RoundedCornerShape(50)).background(p.onHero.copy(alpha = .14f))) {
-            Box(Modifier.fillMaxHeight().fmw(frac).clip(RoundedCornerShape(50)).background(p.logoInk))
+            Box(Modifier.fillMaxHeight().fmw(frac).clip(RoundedCornerShape(50)).background(p.teal))
         }
     }
 }
@@ -157,24 +159,31 @@ private fun NamePage(name: DivineName, heroKey: String) {
     val p = palette
     val nav = LocalNavigator.current
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = r(20f))) {
-        // Hero continuing seamlessly from the header.
-        Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(bottomStart = 36.dp, bottomEnd = 36.dp)).background(p.hero)
-                .padding(start = 24.dp, end = 24.dp, bottom = r(30f)),
-            horizontalAlignment = Alignment.CenterHorizontally,
+        val config = LocalConfiguration.current
+        val decorated = config.fontScale < 1.3f && config.screenWidthDp >= 340 && Settings.arabicScale <= 1.2f
+        Box(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(bottomStart = 36.dp, bottomEnd = 36.dp))
+                .background(p.hero),
         ) {
-            Box(Modifier.fillMaxWidth().height(r(260f)), contentAlignment = Alignment.Center) {
-                Box(Modifier.size(r(250f)).glow(p.logoInk, .18f))
-                FitTxt(name.arabic, arabicStyle(rs(60f) * Settings.arabicScale, p.logoInk), Modifier.hero(heroKey), min = 20.sp)
-            }
-            Reveal(120) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    if (Settings.showTransliteration) {
-                        Txt(name.transliteration, style(rs(30f), p.onHero, FontWeight.Bold, letterSpacing = (-.9).sp, lineHeight = rs(35f), align = TextAlign.Center))
-                    }
-                    if (Settings.showEnglish) {
-                        Spacer(Modifier.height(6.dp))
-                        Txt(name.english, style(rs(17f), p.heroMuted, FontWeight.Medium, align = TextAlign.Center))
+            if (decorated) Tulips(r(84f), r(268f))
+            Column(
+                Modifier.fillMaxWidth().padding(horizontal = if (decorated) r(72f) else 24.dp)
+                    .padding(bottom = r(30f)),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Box(Modifier.fillMaxWidth().height(r(260f)), contentAlignment = Alignment.Center) {
+                    Box(Modifier.size(r(250f)).glow(p.teal, .10f))
+                    FitTxt(name.arabic, arabicStyle(rs(60f) * Settings.arabicScale, p.accent), Modifier.hero(heroKey), min = 20.sp)
+                }
+                Reveal(120) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        if (Settings.showTransliteration) {
+                            Txt(name.transliteration, style(rs(30f), p.onHero, FontWeight.Bold, letterSpacing = (-.9).sp, lineHeight = rs(35f), align = TextAlign.Center))
+                        }
+                        if (Settings.showEnglish) {
+                            Spacer(Modifier.height(6.dp))
+                            Txt(name.english, style(rs(17f), p.heroMuted, FontWeight.Medium, align = TextAlign.Center))
+                        }
                     }
                 }
             }

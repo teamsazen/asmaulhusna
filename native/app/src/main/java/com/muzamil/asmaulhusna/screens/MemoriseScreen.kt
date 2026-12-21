@@ -158,7 +158,7 @@ private fun FlashCard(number: Int, turned: Boolean, onTap: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                NumberRing(n.number, 32.dp)
+                NumberRing(n.number, 32.dp, p.teal)
                 Spacer(Modifier.weight(1f))
                 if (n.number in Settings.learned) Txt("LEARNED", style(11.sp, p.accent, FontWeight.Bold, letterSpacing = 1.2.sp))
             }
@@ -166,7 +166,7 @@ private fun FlashCard(number: Int, turned: Boolean, onTap: () -> Unit) {
                 if (!back) {
                     Box(contentAlignment = Alignment.Center) {
                         Box(Modifier.size(r(230f)).glow(p.accent, .12f))
-                        FitTxt(n.arabic, arabicStyle(rs(64f) * Settings.arabicScale, p.title), min = 24.sp)
+                        FitTxt(n.arabic, arabicStyle(rs(64f) * Settings.arabicScale, p.accent), min = 24.sp)
                     }
                 } else {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {

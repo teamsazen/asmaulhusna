@@ -3,18 +3,18 @@ package com.muzamil.asmaulhusna
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
-import androidx.compose.ui.graphics.Color
 
 /**
  * The app icon the user picks in Settings. Each is a launcher activity-alias in the
  * manifest (icons exported from native/brand/ by native/tool/export_icons.py); exactly
- * one is enabled. Dark is the default and the Play Store icon.
+ * one is enabled. Porcelain is the default and the Play Store icon.
  */
-enum class LauncherIcon(val alias: String, val background: Color, val ink: Color) {
-    Dark(".MainActivity", Color(0xFF101820), Color(0xFFD9BC89)),
-    Light(".IconLight", Color(0xFFF4EEE2), Color(0xFF86622B)),
-    Emerald(".IconEmerald", Color(0xFF0E3B2E), Color(0xFFD9BC89)),
-    Gold(".IconGold", Color(0xFFCFAE74), Color(0xFF18222C));
+enum class LauncherIcon(val alias: String, val label: String) {
+    // Keep the original enum name for analytics and the original alias for existing shortcuts.
+    Dark(".MainActivity", "Default"),
+    Light(".IconLight", "Light"),
+    Emerald(".IconEmerald", "Emerald"),
+    Gold(".IconGold", "Gold");
 
     private fun component(context: Context) = ComponentName(context.packageName, context.packageName + alias)
 

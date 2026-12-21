@@ -309,7 +309,7 @@ fun HeartButton(favourite: Boolean, onHero: Boolean = false, onToggle: () -> Uni
     }
     val bg by animateColorAsState(
         when {
-            favourite -> p.accent
+            favourite -> p.gold
             onHero -> p.onHero.copy(alpha = .1f)
             else -> p.surface
         },
@@ -332,7 +332,7 @@ fun HeartButton(favourite: Boolean, onHero: Boolean = false, onToggle: () -> Uni
         if (t > 0f && t < 1f) {
             Canvas(Modifier.requiredSize(58.dp)) {
                 drawCircle(
-                    p.accent.copy(alpha = 1 - t),
+                    p.gold.copy(alpha = 1 - t),
                     radius = (21.dp + 8.dp * e).toPx(),
                     style = Stroke((2.5f * (1 - t) + .5f).dp.toPx()),
                 )

@@ -25,7 +25,7 @@
             android:windowSoftInputMode="adjustResize" />
 
         <!-- The launcher entries, one per app icon (LauncherIcon.kt); Settings enables one.
-             ".MainActivity" is the default (dark) icon and keeps the name the activity had
+             ".MainActivity" is the default (porcelain) icon and keeps the name the activity had
              up to 2.0.1, so icons already on home screens stay. -->
         <activity-alias
             android:name=".MainActivity"

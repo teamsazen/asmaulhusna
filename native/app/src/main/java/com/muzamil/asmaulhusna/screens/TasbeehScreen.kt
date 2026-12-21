@@ -161,7 +161,7 @@ fun TasbeehScreen(name: DivineName) {
         }
 
         Column(Modifier.fillMaxWidth().padding(top = r(10f)), horizontalAlignment = Alignment.CenterHorizontally) {
-            FitTxt(name.arabic, arabicStyle(rs(40f) * Settings.arabicScale, p.logoInk), Modifier.padding(horizontal = 24.dp))
+            FitTxt(name.arabic, arabicStyle(rs(40f) * Settings.arabicScale, p.accent), Modifier.padding(horizontal = 24.dp))
             Txt(name.transliteration, style(rs(20f), p.onHero, FontWeight.Bold, letterSpacing = (-.4).sp))
             Txt(name.english, style(rs(14f), p.heroMuted))
         }
@@ -191,7 +191,7 @@ fun TasbeehScreen(name: DivineName) {
                     onClick("Count") { slide(); true }
                 },
         ) {
-            Canvas(Modifier.fillMaxSize().glow(p.logoInk, .08f + .22f * pulse.value)) {
+            Canvas(Modifier.fillMaxSize().glow(p.accent, .08f + .22f * pulse.value)) {
                 drawBeads(p, shift, count, target)
             }
             Column(
@@ -213,12 +213,12 @@ fun TasbeehScreen(name: DivineName) {
                 if (target != 0) {
                     Spacer(Modifier.height(10.dp))
                     Box(Modifier.width(72.dp).height(3.dp).clip(RoundedCornerShape(2.dp)).background(p.onHero.copy(alpha = .1f))) {
-                        Box(Modifier.fillMaxHeight().fillMaxWidth(progress.coerceIn(0f, 1f)).background(p.logoInk))
+                        Box(Modifier.fillMaxHeight().fillMaxWidth(progress.coerceIn(0f, 1f)).background(p.accent))
                     }
                 }
                 if (rounds > 0) {
                     Spacer(Modifier.height(10.dp))
-                    Txt("Round ${rounds + 1}", style(12.5.sp, p.logoInk, FontWeight.Bold, letterSpacing = .6.sp))
+                    Txt("Round ${rounds + 1}", style(12.5.sp, p.accent, FontWeight.Bold, letterSpacing = .6.sp))
                 }
             }
         }
@@ -284,7 +284,7 @@ private fun edgeAlpha(y: Float, h: Float, fade: Float) = min(y / fade, (h - y) /
 private fun DrawScope.bead(p: Palette, c: Offset, r: Float, marker: Boolean, alpha: Float, lifted: Float = 0f) {
     if (alpha <= 0f) return
     val size = r * (if (marker) 1.1f else .96f) * (1 + .05f * lifted)
-    val base = if (marker) lerp(p.logoInk, p.onHero, .62f) else p.logoInk
+    val base = if (marker) p.gold else p.teal
     val light = lerp(base, Color.White, if (p.dark) .5f else .42f)
     val dark = lerp(base, Color.Black, if (p.dark) .5f else .38f)
     drawCircle(p.shadow.copy(alpha = (if (p.dark) .55f else .35f) * alpha), size * (1 + .06f * lifted), c + Offset(size * (.12f + .1f * lifted), size * (.22f + .16f * lifted)))
@@ -293,7 +293,7 @@ private fun DrawScope.bead(p: Palette, c: Offset, r: Float, marker: Boolean, alp
         size, c, alpha = alpha,
     )
     drawCircle(Color.White.copy(alpha = .38f * alpha), size * .16f, c + Offset(-size * .4f, -size * .44f))
-    if (marker) drawCircle(p.logoInk.copy(alpha = .9f * alpha), size * .98f, c, style = Stroke(1.4.dp.toPx()))
+    if (marker) drawCircle(p.gold.copy(alpha = .9f * alpha), size * .98f, c, style = Stroke(1.4.dp.toPx()))
 }
 
 /** A crisp click as a bead lands; a firmer one when a round is complete. */

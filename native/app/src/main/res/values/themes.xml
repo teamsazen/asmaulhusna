@@ -10,5 +10,5 @@
         <item name="android:windowLightStatusBar">true</item>
     </style>
     <style name="Theme.AsmaulHusna" parent="Base.AsmaulHusna" />
-    <color name="background">#F6F3EC</color>
+    <color name="background">#F7F4EF</color>
 </resources>

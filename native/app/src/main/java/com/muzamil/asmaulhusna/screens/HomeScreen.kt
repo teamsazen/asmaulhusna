@@ -8,9 +8,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,15 +16,19 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -51,6 +52,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
@@ -68,31 +70,25 @@ import com.muzamil.asmaulhusna.data.names
 import com.muzamil.asmaulhusna.data.normalizeForSearch
 import com.muzamil.asmaulhusna.hero
 import com.muzamil.asmaulhusna.ui.AppIcon
-import com.muzamil.asmaulhusna.ui.AppLogo
 import com.muzamil.asmaulhusna.ui.AppMotion
 import com.muzamil.asmaulhusna.ui.AppRadius
 import com.muzamil.asmaulhusna.ui.CircleButton
+import com.muzamil.asmaulhusna.ui.FitTxt
 import com.muzamil.asmaulhusna.ui.GlassBar
 import com.muzamil.asmaulhusna.ui.Glyph
-import com.muzamil.asmaulhusna.ui.rowButton
 import com.muzamil.asmaulhusna.ui.Reveal
-import com.muzamil.asmaulhusna.ui.SegmentedControl
-import com.muzamil.asmaulhusna.ui.FitTxt
+import com.muzamil.asmaulhusna.ui.Tulips
 import com.muzamil.asmaulhusna.ui.Txt
 import com.muzamil.asmaulhusna.ui.arabicStyle
 import com.muzamil.asmaulhusna.ui.palette
 import com.muzamil.asmaulhusna.ui.pressable
-import com.muzamil.asmaulhusna.ui.r
+import com.muzamil.asmaulhusna.ui.rowButton
 import com.muzamil.asmaulhusna.ui.rs
 import com.muzamil.asmaulhusna.ui.style
 import com.muzamil.asmaulhusna.ui.urduStyle
 import kotlinx.coroutines.launch
 
-/**
- * Home: a compact hero header (with today's name as one tappable card, and search
- * opening right under it), then the All / Favourites filter and the grid of names
- * straight away. The verse closes the list.
- */
+/** A reading list with a daily focus and thumb-accessible memorisation. */
 @Composable
 fun HomeScreen(
     // Starting state; only screenshot renders pass these.
@@ -113,10 +109,11 @@ fun HomeScreen(
 
     val favs = Settings.favourites
     val q = normalizeForSearch(query)
-    val list = names.filter { (!favouritesOnly || it.number in favs) && (q.isEmpty() || it.matches(q)) }
+    val list = remember(favs, favouritesOnly, q) {
+        names.filter { (!favouritesOnly || it.number in favs) && (q.isEmpty() || it.matches(q)) }
+    }
     val today = remember { nameOfTheDay() }
-    val side = 16.dp
-    val columns = if (LocalConfiguration.current.fontScale >= 1.4f) 1 else 2
+    val side = 20.dp
 
     fun open(from: List<DivineName>, index: Int, prefix: String) {
         focus.clearFocus()
@@ -138,51 +135,58 @@ fun HomeScreen(
     StatusBarIcons(lightIcons = p.dark)
 
     Box(Modifier.fillMaxSize()) {
-        LazyColumn(Modifier.fillMaxSize(), listState) {
-            item("header") {
-                Header(
-                    today = today,
-                    searching = searching,
-                    query = query,
-                    onQuery = { query = it },
-                    onSearch = { if (searching) endSearch() else startSearch() },
-                    onSettings = { nav.push(Route.Settings) },
-                    onOpenToday = { open(names, today.number - 1, "day") },
-                    onMemorise = { focus.clearFocus(); nav.push(Route.Memorise) },
-                )
-            }
-            item("scope") {
-                Box(Modifier.padding(start = side, end = side, top = 4.dp, bottom = 14.dp)) {
-                    SegmentedControl(listOf(false, true), favouritesOnly, { favouritesOnly = it }) { fav, selected ->
-                        val st = style(14.sp, if (selected) p.title else p.muted, if (selected) FontWeight.Bold else FontWeight.Medium)
-                        if (!fav) {
-                            Txt(if (q.isEmpty()) "All 99" else "Results  ${list.size}", st, maxLines = 1)
-                        } else Row(verticalAlignment = Alignment.CenterVertically) {
-                            AppIcon(Glyph.HeartFilled, p.accent, 14.dp)
-                            Spacer(Modifier.width(6.dp))
-                            Txt("Favourites  ${favs.size}", st, maxLines = 1)
+        Column(Modifier.fillMaxSize()) {
+            LazyColumn(Modifier.weight(1f).fillMaxWidth(), listState) {
+                item("header") {
+                    Header(
+                        today = today,
+                        searching = searching,
+                        query = query,
+                        onQuery = { query = it },
+                        onSearch = { if (searching) endSearch() else startSearch() },
+                        onSettings = { nav.push(Route.Settings) },
+                        onOpenToday = { open(names, today.number - 1, "day") },
+                    )
+                }
+                item("scope") {
+                    Row(Modifier.fillMaxWidth().padding(horizontal = side).selectableGroup()) {
+                        for (fav in listOf(false, true)) {
+                            val selected = favouritesOnly == fav
+                            val label = when {
+                                fav -> "Favourites  ${favs.size}"
+                                q.isEmpty() -> "All 99"
+                                else -> "Results  ${list.size}"
+                            }
+                            Column(
+                                Modifier.weight(1f).selectable(selected, role = Role.Tab) { favouritesOnly = fav },
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                Row(Modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    if (fav) {
+                                        AppIcon(Glyph.HeartFilled, p.gold, 16.dp)
+                                        Spacer(Modifier.width(8.dp))
+                                    }
+                                    FitTxt(label, style(16.sp, if (selected) p.accent else p.muted, FontWeight.Bold))
+                                }
+                                Box(Modifier.fillMaxWidth().height(2.dp).background(if (selected) p.accent else p.border))
+                            }
                         }
                     }
                 }
-            }
-            if (list.isEmpty()) {
-                item("empty") { EmptyState(favouritesOnly && query.isEmpty()) }
-            } else {
-                items(list.chunked(columns), key = { row -> "g${row.first().number}" }) { row ->
-                    Row(
-                        Modifier.padding(horizontal = side).padding(bottom = 12.dp).height(IntrinsicSize.Min),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        row.forEach { n -> NameGridCard(n, Modifier.weight(1f)) { open(list, list.indexOf(n), "all") } }
-                        if (row.size < columns) Spacer(Modifier.weight(1f))
+                if (list.isEmpty()) {
+                    item("empty") { EmptyState(favouritesOnly && query.isEmpty()) }
+                } else {
+                    itemsIndexed(list, key = { _, name -> name.number }) { index, name ->
+                        ReadingRow(name) { open(list, index, "all") }
                     }
                 }
+                if (!searching) item("verse") { Verse(Modifier.padding(start = side, end = side, top = 24.dp)) }
+                item("end") {
+                    Spacer(Modifier.height(24.dp))
+                    if (searching) Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
+                }
             }
-            if (!searching) item("verse") { Verse(Modifier.padding(start = side, end = side, top = r(18f))) }
-            item("end") {
-                Spacer(Modifier.height(r(28f)))
-                Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
-            }
+            if (!searching) MemoriseRow { focus.clearFocus(); nav.push(Route.Memorise) }
         }
 
         GlassBar(
@@ -197,7 +201,7 @@ fun HomeScreen(
     }
 }
 
-/** The hero header: brand row, search (when open) and today's name as one compact card. */
+/** Search replaces the daily reading while it is open. */
 @Composable
 private fun Header(
     today: DivineName,
@@ -207,23 +211,20 @@ private fun Header(
     onSearch: () -> Unit,
     onSettings: () -> Unit,
     onOpenToday: () -> Unit,
-    onMemorise: () -> Unit,
 ) {
     val p = palette
-    Column(Modifier.fillMaxWidth().background(p.hero)) {
+    Column(Modifier.fillMaxWidth()) {
         Row(
             Modifier.statusBarsPadding().padding(start = 20.dp, end = 16.dp, top = 8.dp, bottom = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            AppLogo(34.dp, AppRadius.icon)
-            Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
-                Txt("99 Names", style(18.sp, p.onHero, FontWeight.Bold, letterSpacing = (-.3).sp), maxLines = 1)
-                Txt("Asmaul Husna", style(12.5.sp, p.heroMuted), maxLines = 1)
+                Txt("99 Names", style(24.sp, p.title, FontWeight.Bold, letterSpacing = (-.6).sp), maxLines = 1)
+                Txt("Asmaul Husna", style(14.sp, p.teal), maxLines = 1)
             }
-            CircleButton(if (searching) Glyph.Close else Glyph.Search, if (searching) "Close search" else "Search", onHero = true, onClick = onSearch)
+            CircleButton(if (searching) Glyph.Close else Glyph.Search, if (searching) "Close search" else "Search", onClick = onSearch)
             Spacer(Modifier.width(8.dp))
-            CircleButton(Glyph.Sliders, "Settings", onHero = true, onClick = onSettings)
+            CircleButton(Glyph.Sliders, "Settings", onClick = onSettings)
         }
 
         AnimatedVisibility(
@@ -239,74 +240,97 @@ private fun Header(
             enter = expandVertically(tween(AppMotion.FAST, easing = AppMotion.easeOut)) + fadeIn(tween(AppMotion.FAST)),
             exit = shrinkVertically(tween(160)) + fadeOut(tween(120)),
         ) {
-            Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)) {
-                TodayCard(today, onOpenToday)
-                Spacer(Modifier.height(8.dp))
-                MemoriseRow(onMemorise)
-            }
+            TodayCard(today, onOpenToday)
         }
-
-        // The page rises over the header with rounded shoulders.
-        Box(Modifier.fillMaxWidth().height(24.dp).clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)).background(p.background))
     }
 }
 
-/** A daily reading card: quiet context, generous Arabic, then the meaning. */
 @Composable
 private fun TodayCard(today: DivineName, onOpen: () -> Unit) {
     val p = palette
-    Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(AppRadius.card))
-            .background(p.surface)
-            .border(1.dp, p.border, RoundedCornerShape(AppRadius.card))
-            .pressable(onOpen, description = "Name of the day: ${today.transliteration}")
-            .padding(20.dp),
+    val large = LocalConfiguration.current.fontScale >= 1.3f
+    Box(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)
+            .clip(RoundedCornerShape(AppRadius.card)).background(p.surface)
+            .pressable(onOpen, description = "Name of the day: ${today.transliteration}"),
+        contentAlignment = Alignment.Center,
     ) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Txt("NAME OF THE DAY", style(11.sp, p.accent, FontWeight.Bold, letterSpacing = 1.2.sp), Modifier.weight(1f))
-            Txt("${today.number} / 99", style(12.sp, p.muted, FontWeight.Medium).copy(fontFeatureSettings = "tnum"))
-        }
-        Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
-            FitTxt(today.arabic, arabicStyle(rs(42f) * Settings.arabicScale, p.accent), Modifier.hero("day-${today.number}"))
-        }
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Txt(today.transliteration, style(22.sp, p.title, FontWeight.Bold, letterSpacing = (-.4).sp))
-                Spacer(Modifier.height(4.dp))
-                Txt(today.english, style(14.sp, p.muted))
+        if (!large) Tulips(64.dp, 160.dp)
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = if (large) 16.dp else 52.dp, vertical = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                FitTxt("NAME OF THE DAY", style(14.sp, p.teal, FontWeight.Bold, letterSpacing = 1.2.sp),
+                    Modifier.weight(1f, fill = false))
+                Spacer(Modifier.width(12.dp))
+                Txt("${today.number} / 99", style(14.sp, p.muted).copy(fontFeatureSettings = "tnum"))
             }
-            Spacer(Modifier.width(12.dp))
-            Box(Modifier.size(36.dp).clip(CircleShape).background(p.accentDeep), contentAlignment = Alignment.Center) {
-                AppIcon(Glyph.ChevronRight, p.accent, 20.dp)
-            }
+            FitTxt(today.arabic, arabicStyle(rs(52f) * Settings.arabicScale, p.accent), Modifier.hero("day-${today.number}"))
+            FitTxt(today.transliteration, style(24.sp, p.title, FontWeight.Bold))
+            Spacer(Modifier.height(4.dp))
+            Txt(today.english, style(16.sp, p.muted, align = TextAlign.Center))
         }
     }
 }
 
-/** Memorise: how many Names are learned, as a thin gold bar, and a way in. */
+@Composable
+private fun ReadingRow(name: DivineName, onOpen: () -> Unit) {
+    val p = palette
+    val stacked = LocalConfiguration.current.fontScale >= 1.3f
+    val hasLabels = Settings.showEnglish || Settings.showUrdu || Settings.showTransliteration
+    Column(Modifier.fillMaxWidth().rowButton(onOpen).padding(horizontal = 20.dp)) {
+        Row(Modifier.heightIn(min = 80.dp).padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(36.dp).clip(CircleShape).background(p.teal.copy(alpha = .09f)), contentAlignment = Alignment.Center) {
+                Txt("${name.number}", style(14.sp, p.teal, FontWeight.Bold))
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                if (stacked) ReadingArabic(name, Modifier.fillMaxWidth())
+                if (Settings.showTransliteration) Txt(name.transliteration, style(16.sp, p.title, FontWeight.Bold))
+                if (Settings.showEnglish) Txt(name.english, style(14.sp, p.muted))
+                else if (Settings.showUrdu) Txt(name.urdu, urduStyle(rs(24f), p.muted))
+            }
+            if (Settings.isFavourite(name.number)) AppIcon(Glyph.HeartFilled, p.gold, 16.dp)
+            if (!stacked) {
+                Spacer(Modifier.width(8.dp))
+                ReadingArabic(name, Modifier.weight(if (hasLabels) .8f else 3f))
+            }
+        }
+        Box(Modifier.fillMaxWidth().height(1.dp).background(p.border))
+    }
+}
+
+@Composable
+private fun ReadingArabic(name: DivineName, modifier: Modifier) {
+    val p = palette
+    FitTxt(name.arabic, arabicStyle(rs(32f) * Settings.arabicScale, p.accent, TextAlign.Right),
+        modifier.hero("all-${name.number}"))
+}
+
 @Composable
 private fun MemoriseRow(onOpen: () -> Unit) {
     val p = palette
     val learned = Settings.learned.size
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(AppRadius.tile))
-            .rowButton(onOpen)
-            .padding(start = 16.dp, end = 14.dp, top = 12.dp, bottom = 12.dp),
+        Modifier.navigationBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp)
+            .fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(p.banner)
+            .pressable(onOpen).padding(horizontal = 20.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        AppIcon(Glyph.Book, p.logoInk, 22.dp)
+        AppIcon(Glyph.Book, p.bannerGold, 24.dp)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Txt("Memorise the 99", style(15.sp, p.onHero, FontWeight.Bold), maxLines = 1)
-            Spacer(Modifier.height(6.dp))
-            Box(Modifier.fillMaxWidth().height(3.dp).clip(RoundedCornerShape(50)).background(p.onHero.copy(alpha = .12f))) {
-                Box(Modifier.fillMaxWidth(learned / 99f).height(3.dp).clip(RoundedCornerShape(50)).background(p.logoInk))
+            FitTxt("Memorise the 99", style(16.sp, p.onBanner, FontWeight.Bold))
+            Spacer(Modifier.height(8.dp))
+            Box(Modifier.fillMaxWidth().height(4.dp).clip(CircleShape).background(p.onBanner.copy(alpha = .22f))) {
+                Box(Modifier.fillMaxWidth(learned / 99f).height(4.dp).background(p.bannerGold))
             }
         }
-        Spacer(Modifier.width(12.dp))
-        Txt("$learned/99", style(13.sp, p.heroMuted, FontWeight.SemiBold).copy(fontFeatureSettings = "tnum"))
-        Spacer(Modifier.width(4.dp))
-        AppIcon(Glyph.ChevronRight, p.heroMuted, 20.dp)
+        Spacer(Modifier.width(16.dp))
+        Txt("$learned/99", style(14.sp, p.onBanner, FontWeight.Bold).copy(fontFeatureSettings = "tnum"))
+        Spacer(Modifier.width(8.dp))
+        AppIcon(Glyph.ArrowRight, p.onBanner, 20.dp)
     }
 }
 
@@ -332,19 +356,19 @@ private fun SearchField(value: String, onChange: (String) -> Unit, modifier: Mod
     val keyboard = LocalSoftwareKeyboardController.current
     LaunchedEffect(Unit) { focus.requestFocus(); keyboard?.show() }
     Row(
-        modifier.fillMaxWidth().height(48.dp).clip(RoundedCornerShape(50)).background(p.onHero.copy(alpha = .1f)),
+        modifier.fillMaxWidth().height(48.dp).clip(RoundedCornerShape(50)).background(p.title.copy(alpha = .1f)),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Spacer(Modifier.width(16.dp))
-        AppIcon(Glyph.Search, p.heroMuted, 19.dp)
+        AppIcon(Glyph.Search, p.muted, 19.dp)
         Spacer(Modifier.width(10.dp))
         Box(Modifier.weight(1f)) {
-            if (value.isEmpty()) Txt("Name, meaning or number", style(16.sp, p.heroMuted), maxLines = 1)
+            if (value.isEmpty()) Txt("Name, meaning or number", style(16.sp, p.muted), maxLines = 1)
             BasicTextField(
                 value, onChange,
-                textStyle = style(16.sp, p.onHero),
+                textStyle = style(16.sp, p.title),
                 singleLine = true,
-                cursorBrush = SolidColor(p.logoInk),
+                cursorBrush = SolidColor(p.accent),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }),
                 modifier = Modifier.fillMaxWidth().focusRequester(focus),
@@ -355,7 +379,7 @@ private fun SearchField(value: String, onChange: (String) -> Unit, modifier: Mod
                 Modifier.size(48.dp).clip(CircleShape)
                     .pressable({ onChange("") }, description = "Clear search"),
                 contentAlignment = Alignment.Center,
-            ) { AppIcon(Glyph.Close, p.onHero, 14.dp) }
+            ) { AppIcon(Glyph.Close, p.title, 14.dp) }
         }
         if (value.isEmpty()) Spacer(Modifier.width(14.dp))
     }

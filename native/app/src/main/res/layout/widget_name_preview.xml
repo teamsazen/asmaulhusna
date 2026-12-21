@@ -20,7 +20,7 @@
         android:letterSpacing="0.1"
         android:maxLines="1"
         android:text="NAME OF THE DAY"
-        android:textColor="@color/widget_gold"
+        android:textColor="@color/widget_accent"
         android:textSize="11sp" />
 
     <TextView
@@ -36,7 +36,7 @@
         android:includeFontPadding="false"
         android:maxLines="1"
         android:text="الرَّحْمٰنُ"
-        android:textColor="@color/widget_gold"
+        android:textColor="@color/widget_accent"
         android:textSize="40sp" />
 
     <TextView

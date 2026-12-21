@@ -14,11 +14,13 @@ import android.os.Build
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.toArgb
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.muzamil.asmaulhusna.data.Settings
 import com.muzamil.asmaulhusna.data.nameOfTheDay
+import com.muzamil.asmaulhusna.ui.Palette
 import java.util.Calendar
 
 /**
@@ -98,7 +100,7 @@ object Daily {
         val n = nameOfTheDay()
         val notification = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
-            .setColor(0xFF86622B.toInt())
+            .setColor(Palette.Light.accent.toArgb())
             .setContentTitle("${n.transliteration} · ${n.arabic}")
             .setContentText("${n.english} · ${n.urdu}")
             .setSubText("Name of the day · ${n.number}")
