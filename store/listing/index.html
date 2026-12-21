@@ -60,20 +60,21 @@ section::before {
 #s7 .phone { --angle: -4deg; --width: 1260px; }
 #s8 .phone { --width: 1190px; --offset: -14px; --top: 416px; }
 
+/* The wide Play graphic uses the same sky and lettering as the phone panels. */
 .fg:not(:target) { display: none; }
-.fg, .fg * { box-sizing: border-box; }
-:root { --stone: #F6F3EC; --title: #1A1712; --muted: #7A7368; --bronze: #86622B; }
-/* Feature graphic 1024x500 */
-.fg { position: relative; width: 1024px; height: 500px; overflow: hidden; flex: none; color: var(--title);
-  background: radial-gradient(80% 120% at 85% 80%, #E7DFCD 0%, var(--stone) 60%); }
-/* Play crops the sides on some cards (about 16:9), so everything sits well inside. */
-.fg .logo { position: absolute; left: 124px; top: 84px; width: 124px; border-radius: 28px; box-shadow: 0 16px 28px -6px rgba(60,45,20,.35); }
-.fg .t1 { position: absolute; left: 272px; top: 96px; font-size: 52px; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
-.fg .t2 { position: absolute; left: 274px; top: 158px; font-size: 26px; color: var(--muted); font-weight: 500; }
-.fg .t3 { position: absolute; left: 126px; top: 254px; width: 440px; font-size: 28px; line-height: 1.3; color: var(--title); font-weight: 500; }
-.fg .t3 b { color: var(--bronze); font-weight: 600; }
-.fg .pill { position: absolute; left: 126px; top: 364px; font-size: 18px; font-weight: 600; letter-spacing: .02em; padding: 11px 22px; border-radius: 99px; border: 2px solid var(--bronze); color: var(--bronze); }
-.fg .ph { position: absolute; width: 360px; left: 556px; top: 34px; filter: drop-shadow(0 26px 36px rgba(60,45,20,.28)); }
+.fg {
+  width: 1024px; height: 500px; position: relative; flex: none; overflow: hidden;
+  color: #fffaf0; text-align: center;
+}
+.fg .landscape { position: absolute; inset: 0; }
+.fg .message { position: absolute; left: 87px; top: 76px; width: 490px; }
+.fg .message::before {
+  content: ""; display: block; height: 29px; margin-bottom: 18px;
+  background: url(ornament.svg) center / contain no-repeat;
+}
+.fg h2 { font-size: 71px; line-height: .99; font-weight: 750; letter-spacing: -.052em; }
+.fg p { font-size: 29px; line-height: 1.2; margin-top: 15px; font-weight: 500; letter-spacing: -.02em; }
+.fg .name { position: absolute; left: 600px; top: 36px; filter: drop-shadow(0 12px 18px #07111faa); }
 </style>
 <body>
 <section id="s1">
@@ -113,14 +114,56 @@ section::before {
   <img class="phone" src="composed/modes.png" alt="The list of Names in light and dark themes">
 </section>
 
-<!-- Feature graphic -->
+<!-- Keep the headline and the Pixel's Ar-Rahman text inside the central 16:9 crop. -->
 <aside class="fg" id="fg">
-  <img class="logo" src="logo.png" alt="">
-  <div class="t1">99 Names</div>
-  <div class="t2">Asmaul Husna</div>
-  <div class="t3">Allah's beautiful Names with their meaning in <b>English</b> and <b>Urdu</b>.</div>
-  <div class="pill">FREE · OFFLINE · NO ADS</div>
-  <img class="ph" src="composed/fg.png" alt="Ar-Rahman in light mode">
+  <svg class="landscape" width="1024" height="500" aria-hidden="true">
+    <use href="sky.svg#landscape" transform="scale(.475 .349)"/>
+    <g fill="#f3cf90">
+      <use href="sky.svg#star" transform="translate(92 124) scale(.48)"/>
+      <use href="sky.svg#star" transform="translate(567 74) scale(.4)"/>
+      <use href="sky.svg#star" transform="translate(947 214) scale(.6)"/>
+      <circle cx="126" cy="73" r="1.8"/><circle cx="63" cy="250" r="2"/>
+      <circle cx="545" cy="128" r="1.8"/><circle cx="586" cy="289" r="2"/>
+      <circle cx="884" cy="86" r="2"/><circle cx="969" cy="141" r="2"/>
+      <circle cx="922" cy="274" r="1.5"/>
+    </g>
+  </svg>
+  <div class="message">
+    <h2>Learn the 99<em>Names of Allah</em></h2>
+    <p>Meanings in English &amp; Urdu</p>
+  </div>
+  <svg class="name" width="308" height="428" viewBox="-14 -14 308 428" role="img"
+       aria-label="Ar-Rahman, The Most Merciful, in Arabic, English and Urdu">
+    <defs>
+      <path id="arch" d="M140 0C110 33 0 41 0 138V370Q0 400 30 400H250Q280 400 280 370V138C280 41 170 33 140 0Z"/>
+      <clipPath id="inside"><use href="#arch"/></clipPath>
+      <linearGradient id="trim" x2=".5" y2="1">
+        <stop stop-color="#ffe7b0"/><stop offset=".55" stop-color="#c59859"/><stop offset="1" stop-color="#ffe0a1"/>
+      </linearGradient>
+      <linearGradient id="fade" x2="0" y2="1">
+        <stop stop-color="white"/><stop offset=".8" stop-color="white"/><stop offset="1" stop-color="black"/>
+      </linearGradient>
+      <mask id="glow"><rect width="280" height="237" fill="url(#fade)"/></mask>
+      <image id="screen" href="device/pixel/hero.png" width="1440" height="2942"/>
+    </defs>
+    <use href="#arch" stroke="url(#trim)" stroke-width="19" fill="#ebe5d7"/>
+    <use href="#arch" stroke="#192939" stroke-width="13" fill="none"/>
+    <use href="#arch" fill="#ebe5d7"/>
+    <!-- Use the three original text regions so the Arabic and Urdu keep their exact shaping. -->
+    <g clip-path="url(#inside)">
+      <g mask="url(#glow)"><use href="#screen" transform="translate(-141 -115) scale(.39)"/></g>
+      <path d="M66 216H128M152 216H214" stroke="#ae874b"/>
+      <path d="M140 209L147 216 140 223 133 216Z" fill="#916a31"/>
+      <svg x="10" y="232" width="260" height="80" viewBox="256 1093 928 286">
+        <use href="#screen"/>
+      </svg>
+      <rect x="25" y="322" width="230" height="55" rx="27.5" fill="white"/>
+      <svg x="56" y="324" width="168" height="51" viewBox="415 1612 610 185">
+        <use href="#screen"/>
+      </svg>
+    </g>
+    <use href="#arch" fill="none" stroke="url(#trim)" stroke-width="3"/>
+  </svg>
 </aside>
 </body>
 </html>

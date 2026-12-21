@@ -21,9 +21,19 @@ cp out/0[1-8].png ../playstore/
 
 The preparation script adds clean status bars in `ready/` and maps the screens
 onto the photo frames in `composed/`. Only the cover uses the hand-held frame.
-Open `index.html#s3` to inspect a single panel. The renderer also produces
-`out/feature-graphic.png`. When updating the feature graphic, copy it to
-`../playstore/feature_graphic.png` before refreshing the README.
+Open `index.html#s3` to inspect a single panel.
+
+## Feature graphic
+
+Open `index.html#fg` to see the banner. The arch uses the Arabic, English and
+Urdu text directly from `device/pixel/hero.png`. Check all three crops whenever
+you replace that capture. To update just the banner, run
+
+```sh
+./render.sh --banner
+cp out/feature-graphic.png ../playstore/feature_graphic.png
+./readme-images.sh
+```
 
 ## Refresh a capture
 
@@ -40,6 +50,6 @@ Check their positions in panels 3 and 6 after replacing either capture.
 For `picture.png`, open Share on Al-Alim in light mode. The debug app writes
 the 1080 × 1350 picture to `cache/share/99-names-19-al-alim.png`.
 
-The 1080 × 2400 captures directly under `device/` supply the website phones
-and the feature graphic. The website builds its frames with
+The 1080 × 2400 captures directly under `device/` supply the website phones.
+The website builds its frames with
 [`phones.sh`](../../website/scripts/phones.sh).

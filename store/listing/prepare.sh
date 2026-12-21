@@ -24,7 +24,3 @@ frame tasbeeh phone-front tasbeeh
 frame daily phone-tilt-right daily
 frame search phone-front search
 frame modes phone-pair daily dark
-
-# The feature graphic keeps its original Ar-Rahman photo.
-python3 tool/cleanbar.py device/name-rahman-light.png ready/name-rahman-light.png
-frame fg phone-tilt-left name-rahman-light
