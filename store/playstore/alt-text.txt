@@ -1,0 +1,8 @@
+01  Ar-Rahman, the first of the 99 Names of Allah, with its Arabic text, transliteration and meanings in English and Urdu.
+02  Al-Wadud in dark mode with its English meaning, “The Loving”, and its Urdu translation.
+03  The Share button creates a picture of Al-Alim with its Arabic text and both translations.
+04  A flashcard reveals the meaning of As-Salam. The progress bar shows 4 of 99 Names learned.
+05  The tasbeeh counter shows 21 of 33 repetitions for Ar-Raheem.
+06  The Name of the day is Al-Alim, The Knowing, number 19 of 99.
+07  Searching for “Giver” finds Al-Basit, The Giver, and Al-Wasi’, The Liberal Giver.
+08  The same list of Names appears in light and dark themes.

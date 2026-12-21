@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>99 Names · Google Play screenshots</title>
+<style>
+  body { margin: 0; background: #eeeae1; font: 16px system-ui, sans-serif; color: #101820; }
+  h1 { margin: 32px 3vw 22px; font-size: 24px; }
+  main { display: flex; gap: 16px; padding: 0 3vw 24px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 3vw; }
+  a { flex: none; width: clamp(230px, 21vw, min(80vw, 41vh)); scroll-snap-align: start; }
+  img { display: block; width: 100%; border-radius: 14px; }
+</style>
+<h1>99 Names · Google Play</h1>
+<main aria-label="Phone screenshots"></main>
+<script>
+for (let number = 1; number <= 8; number++) {
+  const link = document.createElement('a');
+  link.href = '../playstore/0' + number + '.png';
+  const image = new Image();
+  image.src = link.href;
+  image.alt = 'Open screenshot ' + number + ' at full resolution';
+  link.append(image);
+  document.querySelector('main').append(link);
+}
+</script>
+</html>

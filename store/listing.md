@@ -116,7 +116,7 @@ Your favourites and settings are kept.
 | Feature graphic | `playstore/feature_graphic.png` | 1024×500 PNG |
 | Phone screenshots (8) | `playstore/01.png` … `08.png` | 1620×2880 PNG |
 
-`listing/render.sh` writes them to `listing/out/` (not committed); copy them to `playstore/`.
+[Preview the phone screenshots](listing/preview.html) · [Alt text for Play Console](playstore/alt-text.txt) · [Rebuild the images](listing/README.md)
 
 ## App content: Data safety
 

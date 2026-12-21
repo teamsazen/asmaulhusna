@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2160" height="1920" viewBox="0 0 2160 1920">
+  <defs>
+    <linearGradient id="ink" x2="0" y2="1">
+      <stop stop-color="#0b1623"/>
+      <stop offset=".34" stop-color="#173046"/>
+      <stop offset=".75" stop-color="#35566a"/>
+      <stop offset="1" stop-color="#577480"/>
+    </linearGradient>
+    <linearGradient id="ridge" x2=".1" y2="1">
+      <stop stop-color="#24435a"/>
+      <stop offset="1" stop-color="#101b29"/>
+    </linearGradient>
+    <linearGradient id="sand" x2="0" y2="1">
+      <stop stop-color="#ebcc93"/>
+      <stop offset="1" stop-color="#b1834e"/>
+    </linearGradient>
+    <pattern id="tiles" width="180" height="180" patternUnits="userSpaceOnUse" fill="none" stroke="#f8dfb5" stroke-width="2">
+      <path d="M90 22 110 42H138V70L158 90 138 110V138H110L90 158 70 138H42V110L22 90 42 70V42H70Z"/>
+      <path d="M0 0 42 42 90 22 138 42 180 0M0 180 42 138 90 158 138 138 180 180M42 42 22 90 42 138M138 42 158 90 138 138M90 0V22M90 158V180M0 90H22M158 90H180"/>
+    </pattern>
+    <path id="hills" d="M0 985 C360 755 720 1375 1080 1130 S1800 1215 2160 985 V1920H0Z"/>
+    <path id="star" d="M0 -24 Q2 -3 18 0 Q2 3 0 24 Q-2 3 -18 0 Q-2 -3 0 -24Z" fill="#ffdc99"/>
+  </defs>
+  <path fill="url(#ink)" d="M0 0H2160V1920H0Z"/>
+  <use href="#hills" fill="url(#ridge)"/>
+  <use href="#hills" fill="url(#tiles)" opacity=".2"/>
+  <use href="#hills" fill="none" stroke="#eacd91" stroke-width="4"/>
+  <path d="M0 1010 C360 780 720 1400 1080 1155 S1800 1240 2160 1010" stroke="#eacd91" stroke-width="2" opacity=".75" fill="none"/>
+  <path d="M0 1350C360 1640 720 1150 1080 1400 S1800 1060 2160 1350 V1920H0Z" fill="url(#sand)"/>
+  <path d="M0 1550C360 1230 720 1830 1080 1530 S1800 1870 2160 1550 V1920H0Z" fill="#102235"/>
+  <g fill="#ffdfae">
+    <use href="#star" x="105" y="481"/>
+    <use href="#star" x="978" y="796"/>
+    <use href="#star" x="1140" y="612"/>
+    <use href="#star" x="2060" y="440"/>
+    <circle cx="63" cy="427" r="4"/><circle cx="86" cy="803" r="5"/>
+    <circle cx="998" cy="610" r="4"/><circle cx="935" cy="471" r="5"/>
+    <circle cx="1034" cy="745" r="4"/><circle cx="1105" cy="507" r="4"/>
+    <circle cx="1190" cy="809" r="5"/><circle cx="2110" cy="662" r="6"/>
+    <circle cx="2020" cy="550" r="4"/><circle cx="2090" cy="852" r="4"/>
+  </g>
+</svg>
