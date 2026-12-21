@@ -32,16 +32,7 @@ translation.
 
 ## Screenshots
 
-<p align="center">
-  <a href="store/playstore/01.png"><img src=".github/readme/pixel/01.png" alt="Ar-Rahman, the first of the 99 Names of Allah, with its Arabic text, transliteration and meanings in English and Urdu." width="180"></a>
-  <a href="store/playstore/02.png"><img src=".github/readme/pixel/02.png" alt="Al-Wadud in dark mode with its English meaning, “The Loving”, and its Urdu translation." width="180"></a>
-  <a href="store/playstore/03.png"><img src=".github/readme/pixel/03.png" alt="The Share button creates a picture of Al-Alim with its Arabic text and both translations." width="180"></a>
-  <a href="store/playstore/04.png"><img src=".github/readme/pixel/04.png" alt="A flashcard reveals the meaning of As-Salam. The progress bar shows 4 of 99 Names learned." width="180"></a>
-  <a href="store/playstore/05.png"><img src=".github/readme/pixel/05.png" alt="The tasbeeh counter shows 21 of 33 repetitions for Ar-Raheem." width="180"></a>
-  <a href="store/playstore/06.png"><img src=".github/readme/pixel/06.png" alt="The Name of the day is Al-Alim, The Knowing, number 19 of 99." width="180"></a>
-  <a href="store/playstore/07.png"><img src=".github/readme/pixel/07.png" alt="Searching for “Giver” finds Al-Basit, The Giver, and Al-Wasi’, The Liberal Giver." width="180"></a>
-  <a href="store/playstore/08.png"><img src=".github/readme/pixel/08.png" alt="The same list of Names appears in light and dark themes." width="180"></a>
-</p>
+<p align="center"><a href="store/playstore/01.png"><img src=".github/readme/pixel/row/01.png" alt="Ar-Rahman, the first of the 99 Names of Allah, with its Arabic text, transliteration and meanings in English and Urdu." width="12.5%"></a><a href="store/playstore/02.png"><img src=".github/readme/pixel/row/02.png" alt="Al-Wadud in dark mode with its English meaning, “The Loving”, and its Urdu translation." width="12.5%"></a><a href="store/playstore/03.png"><img src=".github/readme/pixel/row/03.png" alt="The Share button creates a picture of Al-Alim with its Arabic text and both translations." width="12.5%"></a><a href="store/playstore/04.png"><img src=".github/readme/pixel/row/04.png" alt="A flashcard reveals the meaning of As-Salam. The progress bar shows 4 of 99 Names learned." width="12.5%"></a><a href="store/playstore/05.png"><img src=".github/readme/pixel/row/05.png" alt="The tasbeeh counter shows 21 of 33 repetitions for Ar-Raheem." width="12.5%"></a><a href="store/playstore/06.png"><img src=".github/readme/pixel/row/06.png" alt="The Name of the day is Al-Alim, The Knowing, number 19 of 99." width="12.5%"></a><a href="store/playstore/07.png"><img src=".github/readme/pixel/row/07.png" alt="Searching for “Giver” finds Al-Basit, The Giver, and Al-Wasi’, The Liberal Giver." width="12.5%"></a><a href="store/playstore/08.png"><img src=".github/readme/pixel/row/08.png" alt="The same list of Names appears in light and dark themes." width="12.5%"></a></p>
 
 ## Website
 

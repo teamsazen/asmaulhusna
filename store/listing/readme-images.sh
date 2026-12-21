@@ -1,17 +1,25 @@
 #!/bin/sh
-# README copies of the store images with rounded corners (GitHub drops CSS, so the corners
-# are cut into the images). The Play Store files in store/playstore/ stay square.
-# The banner shows at about 860 px wide and the screenshots at 180 px, so both corners
-# come out at about 8 px on the page. Needs ImageMagick.
-set -e
+# GitHub strips CSS. Round only the outer corners of the joined screenshot row.
+# The full-size Play Store uploads stay square.
+set -eu
 cd "$(dirname "$0")/../.."
 out=.github/readme/pixel
-mkdir -p "$out"
-round() { # in out radius [width]
-  magick "$1" ${4:+-resize "$4"x} \( +clone -alpha extract -fill black -colorize 100 -fill white \
-    -draw "roundrectangle 0,0 %[fx:w-1],%[fx:h-1] $3,$3" \) -alpha off -compose CopyOpacity -composite \
-    -strip "$2"
-}
-round store/playstore/feature_graphic.png "$out/banner.png" 10
-for i in 1 2 3 4 5 6 7 8; do round "store/playstore/0$i.png" "$out/0$i.png" 16 360; done
-ls -la "$out"
+mkdir -p "$out/row"
+
+magick store/playstore/feature_graphic.png \
+  \( +clone -alpha extract -fill black -colorize 100 -fill white \
+     -draw 'roundrectangle 0,0 %[fx:w-1],%[fx:h-1] 10,10' \) \
+  -alpha off -compose CopyOpacity -composite -strip "$out/banner.png"
+
+for i in 01 02 03 04 05 06 07 08; do
+  # Extend the mask beyond the inner edges so every seam stays opaque.
+  case "$i" in
+    01) corners="0,0 387,639" ;;
+    08) corners="-28,0 359,639" ;;
+    *)  magick "store/playstore/$i.png" -resize 360x640 -strip "$out/row/$i.png"
+        continue ;;
+  esac
+  magick "store/playstore/$i.png" -resize 360x640 \
+    \( -size 360x640 xc:black -fill white -draw "roundrectangle $corners 28,28" \) \
+    -alpha off -compose CopyOpacity -composite -strip "$out/row/$i.png"
+done
