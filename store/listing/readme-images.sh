@@ -6,6 +6,10 @@ cd "$(dirname "$0")/../.."
 out=.github/readme/pixel
 mkdir -p "$out/row"
 
+magick store/app_icon.png \
+  \( -size 512x512 xc:black -fill white -draw 'roundrectangle 0,0 511,511 64,64' \) \
+  -alpha off -compose CopyOpacity -composite -resize 256x256 -strip "$out/icon.png"
+
 magick store/playstore/feature_graphic.png \
   \( +clone -alpha extract -fill black -colorize 100 -fill white \
      -draw 'roundrectangle 0,0 %[fx:w-1],%[fx:h-1] 10,10' \) \

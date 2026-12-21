@@ -1,9 +1,9 @@
 #!/bin/sh
-# Rebuild the framed phones from the checked-in Pixel 4 XL captures.
+# Rebuild the phone screens from the checked-in Pixel 4 XL captures.
 set -eu
 cd "$(dirname "$0")"
 mkdir -p ready composed
-for name in hero meanings share flash tasbeeh daily dark search; do
+for name in hero meanings share flash tasbeeh daily dark search favourites; do
   src="device/pixel/$name.png"
   # Render the shared status bar on the app's top colour at the cleaner's native
   # size. Scale only the bar to the Pixel width, leaving all app pixels intact.
@@ -13,6 +13,8 @@ for name in hero meanings share flash tasbeeh daily dark search; do
     "$src" -append "ready/$name.png"
 done
 
+# The latest listing uses CSS frames. Keep the photo mockups available for older layouts.
+[ "${1:-}" = "--photos" ] || exit 0
 frame() {
   python3 tool/composite.py "composed/$1.png" "frames/$2.png" "ready/$3.png" ${4:+"ready/$4.png"}
 }

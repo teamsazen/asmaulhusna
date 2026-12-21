@@ -90,7 +90,7 @@ def main():
 
     bg = orig[BAR + 2].mean(0)
     light_bg = (0.299 * bg[0] + 0.587 * bg[1] + 0.114 * bg[2]) > 140
-    fg = (26, 23, 18) if light_bg else (247, 243, 234)
+    fg = (16, 32, 74) if light_bg else (255, 250, 240)
     mask = np.asarray(draw_bar(w)).astype(np.float32)[..., None] / 255
     a[:BAR] = a[:BAR] * (1 - mask) + np.array(fg, np.float32) * mask
     Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(out)

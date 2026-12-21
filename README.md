@@ -1,13 +1,15 @@
 <div align="center">
-  <a href="https://play.google.com/store/apps/details?id=com.muzamil.asmaulhusna"><img src=".github/readme/pixel/banner.png" alt="Learn the 99 Names of Allah with English and Urdu meanings. Ar-Rahman, The Most Merciful, appears in a golden arch." width="1024"></a>
+  <p><a href="https://play.google.com/store/apps/details?id=com.muzamil.asmaulhusna"><img src=".github/readme/pixel/icon.png" alt="99 Names app icon with blue Arabic calligraphy and tulips on ivory porcelain" width="112" height="112"></a></p>
   <h1>99 Names - Asmaul Husna</h1>
-  <p>The 99 beautiful names of Allah. Arabic, English and Urdu. Fully offline.</p>
+  <p>Read the 99 Names of Allah in Arabic with transliteration and meanings in English and Urdu.<br>Fully offline, with no ads or account required.</p>
   <p><a href="https://play.google.com/store/apps/details?id=com.muzamil.asmaulhusna"><img src=".github/readme/google-play.svg" alt="Get it on Google Play" width="220" height="60"></a></p>
 </div>
 
-The 99 beautiful names of Allah, each in Arabic with its transliteration and its
-meaning in English and Urdu. Works fully offline: no
-account, no ads, and only about 2 MB.
+## Screenshots
+
+<p align="center"><a href="store/playstore/01.png"><img src=".github/readme/pixel/row/01.png" alt="Ar-Rahman, the first of the 99 Names of Allah, with its Arabic text, transliteration and meanings in English and Urdu." width="12.5%"></a><a href="store/playstore/02.png"><img src=".github/readme/pixel/row/02.png" alt="The daily reading shows Al-Alim, The Knowing, above the list of all 99 Names." width="12.5%"></a><a href="store/playstore/03.png"><img src=".github/readme/pixel/row/03.png" alt="A flashcard shows As-Salam with its meanings in English and Urdu and 4 of 99 Names learned." width="12.5%"></a><a href="store/playstore/04.png"><img src=".github/readme/pixel/row/04.png" alt="The tasbeeh counter shows 21 of 33 repetitions for Ar-Rahman in dark mode." width="12.5%"></a><a href="store/playstore/05.png"><img src=".github/readme/pixel/row/05.png" alt="Searching for “Giver” finds Al-Basit, The Giver, and Al-Wasi’, The Liberal Giver." width="12.5%"></a><a href="store/playstore/06.png"><img src=".github/readme/pixel/row/06.png" alt="A picture of Al-Alim with its Arabic text and both translations, ready to share." width="12.5%"></a><a href="store/playstore/07.png"><img src=".github/readme/pixel/row/07.png" alt="The Favourites tab lists four saved Names with gold hearts." width="12.5%"></a><a href="store/playstore/08.png"><img src=".github/readme/pixel/row/08.png" alt="The daily reading and the list of Names in dark mode." width="12.5%"></a></p>
+
+<p align="center"><a href="https://play.google.com/store/apps/details?id=com.muzamil.asmaulhusna"><img src=".github/readme/pixel/banner.png" alt="Learn the 99 Names of Allah with English and Urdu meanings. Ar-Rahman, The Most Merciful, appears in a golden arch." width="1024"></a></p>
 
 ## Features
 
@@ -20,7 +22,7 @@ account, no ads, and only about 2 MB.
 - **Memorise the 99** with flashcards, and see how many you have learned
 - **Search** in English, Urdu or Arabic, or by number
 - **Favourites**: tap the heart to keep a Name on its own shelf
-- **Make it yours**: choose what each card shows and how large the Arabic is
+- **Make it yours**: choose which meanings to show and how large the Arabic is
 - **Light, dark or system theme**, and a choice of four app icons
 - **Fully offline**, no account, no ads, about 2 MB · Android 7.0 and up
 
@@ -29,10 +31,6 @@ account, no ads, and only about 2 MB.
 The Arabic and the order of the Names come from Jami at-Tirmidhi 3507. The
 English and Urdu meanings come from its published translations, not machine
 translation.
-
-## Screenshots
-
-<p align="center"><a href="store/playstore/01.png"><img src=".github/readme/pixel/row/01.png" alt="Ar-Rahman, the first of the 99 Names of Allah, with its Arabic text, transliteration and meanings in English and Urdu." width="12.5%"></a><a href="store/playstore/02.png"><img src=".github/readme/pixel/row/02.png" alt="Al-Wadud in dark mode with its English meaning, “The Loving”, and its Urdu translation." width="12.5%"></a><a href="store/playstore/03.png"><img src=".github/readme/pixel/row/03.png" alt="The Share button creates a picture of Al-Alim with its Arabic text and both translations." width="12.5%"></a><a href="store/playstore/04.png"><img src=".github/readme/pixel/row/04.png" alt="A flashcard reveals the meaning of As-Salam. The progress bar shows 4 of 99 Names learned." width="12.5%"></a><a href="store/playstore/05.png"><img src=".github/readme/pixel/row/05.png" alt="The tasbeeh counter shows 21 of 33 repetitions for Ar-Raheem." width="12.5%"></a><a href="store/playstore/06.png"><img src=".github/readme/pixel/row/06.png" alt="The Name of the day is Al-Alim, The Knowing, number 19 of 99." width="12.5%"></a><a href="store/playstore/07.png"><img src=".github/readme/pixel/row/07.png" alt="Searching for “Giver” finds Al-Basit, The Giver, and Al-Wasi’, The Liberal Giver." width="12.5%"></a><a href="store/playstore/08.png"><img src=".github/readme/pixel/row/08.png" alt="The same list of Names appears in light and dark themes." width="12.5%"></a></p>
 
 ## Website
 

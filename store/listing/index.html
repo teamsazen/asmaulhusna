@@ -8,65 +8,43 @@
   src: url("../../native/tool/fonts_src/GoogleSans[GRAD,opsz,wght].ttf");
   font-weight: 100 900;
 }
-* { margin: 0; }
-body { display: flex; background: #0b1623; font-family: "Google Sans", sans-serif; }
+* { margin: 0; box-sizing: border-box; }
+body { display: flex; background: #fffdf8; font-family: "Google Sans", sans-serif; -webkit-font-smoothing: antialiased; }
 section {
-  width: 1080px; height: 1920px; flex: none; overflow: hidden; position: relative;
-  background: url(sky.svg) left top no-repeat;
+  width: 1080px; height: 1920px; flex: none; position: relative;
+  overflow: hidden; background: #fffcf6; text-align: center;
 }
-section:nth-of-type(even) { background-position: right top; }
 body:has(:target) section:not(:target) { display: none; }
 h1 {
-  position: absolute; top: 115px; width: 100%; text-align: center; color: #fffaf0;
-  font-weight: 750; letter-spacing: -.052em; font-size: 132px; line-height: .99;
-  white-space: nowrap;
+  position: absolute; left: 0; right: 0; top: 150px; color: #10204a;
+  font: 700 84px/1.2 "Google Sans"; letter-spacing: -.035em; white-space: nowrap;
 }
-em { display: block; color: #f3cf90; font-style: normal; }
-section::before {
-  content: ""; position: absolute; width: 290px; height: 54px; top: 39px; left: 395px;
-  background: url(ornament.svg) center / contain no-repeat;
+h1 strong {
+  display: inline-block; position: relative; margin-bottom: 30px;
+  color: #102d9c; font-size: 132px; letter-spacing: -.05em; line-height: 1.1;
 }
+h1 strong::after {
+  content: ""; position: absolute; left: -2%; width: 104%; bottom: -30px; height: 40px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 44' preserveAspectRatio='none'%3E%3Cpath d='M6 30 C90 14 230 8 394 22' fill='none' stroke='%23068b90' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100%;
+}
+h1 img { width: 86px; margin-left: 14px; vertical-align: -40px; }
+section p { position: absolute; width: 100%; top: 500px; color: #51607a; font-size: 46px; letter-spacing: -.01em; }
 .phone {
-  position: absolute; width: var(--width, 1310px); left: 50%; top: var(--top, 430px);
-  transform: translateX(-50%) translateX(var(--offset, 0px)) rotate(var(--angle, 0deg));
-  filter: drop-shadow(0 28px 36px #050d19a8);
+  position: absolute; left: 164px; top: 640px; width: 752px; padding: 12px; border-radius: 96px;
+  background: linear-gradient(160deg, #243053, #060f24 50%, #18254a);
+  box-shadow: 0 0 0 1.5px #10204a44, inset 0 0 0 2px #ffffff20, 0 40px 90px #10204a25;
 }
-#s1 .phone { --width: 1400px; --top: 560px; --offset: -80px; } /* fingers end inside the panel */
-#s1 p {
-  position: absolute; width: 100%; text-align: center; color: #fff7e7;
-  top: 413px; font-size: 50px; font-weight: 540; letter-spacing: -.02em;
-}
-#s1 b { color: #f3cf90; margin: 0 10px; }
-#s2 .phone { --width: 1320px; --offset: 15px; }
-#s3 .phone { --width: 1180px; --offset: 10px; --angle: -6deg; }
-#s3 .share {
-  position: absolute; left: 480px; top: 548px; width: 156px; height: 156px;
-  background: url(device/pixel/share.png) -773px -27px / 1350px auto no-repeat;
-  border-radius: 50%; box-shadow: 0 12px 30px #1a171249, 0 0 0 7px #fffaf0;
-}
+.phone img { display: block; width: 100%; border-radius: 84px; }
+#s4 .phone, #s8 .phone { background: linear-gradient(160deg, white, #ccd6e9 50%, #f6f7fc); }
 .picture {
-  position: absolute; width: 748px; left: 224px; top: 871px; transform: rotate(7deg);
-  border-radius: 42px; box-shadow: 0 16px 64px #01081788, 0 0 0 4px #faddaa;
+  position: absolute; left: 150px; top: 660px; width: 780px; border-radius: 40px;
+  box-shadow: 0 50px 110px #10204a35, 0 0 0 1.5px #102d9c20;
 }
-#s4 .phone { --width: 976px; --top: 438px; }
-#s5 .phone { --width: 1180px; --angle: 5deg; --top: 425px; }
-#s6 .phone { --offset: 16px; }
-#s6 .card {
-  position: absolute; top: 751px; left: 66px; width: 948px; height: 464px;
-  background: url(device/pixel/daily.png) -43px -175px / 1034px auto no-repeat;
-  border-radius: 58px; transform: rotate(-4deg);
-  box-shadow: 0 22px 46px #0a142055, 0 0 0 2px #f2dfbd;
-}
-#s7 .phone { --angle: -4deg; --width: 1260px; }
-#s8 .phone { --width: 1190px; --offset: -14px; --top: 416px; }
-/* The last panel closes the panorama: nothing runs off its right edge. */
-#s8 { background-image: url(sky-end.svg); }
-
-/* The wide Play graphic uses the same sky and lettering as the phone panels. */
+em { display: block; color: #ffd587; font-style: normal; }
 .fg:not(:target) { display: none; }
 .fg {
   width: 1024px; height: 500px; position: relative; flex: none; overflow: hidden;
-  color: #fffaf0; text-align: center;
+  background: #102d94; color: #fffcf5; text-align: center;
 }
 .fg .landscape { position: absolute; inset: 0; }
 .fg .message { position: absolute; left: 87px; top: 76px; width: 490px; }
@@ -80,46 +58,49 @@ section::before {
 </style>
 <body>
 <section id="s1">
-  <h1>Learn the 99<em>Names of Allah</em></h1>
-  <p>Works offline <b>·</b> No ads</p>
-  <img class="phone" src="composed/hero.png" alt="Ar-Rahman, the Most Merciful">
+  <h1><strong>No ads &amp; free.</strong><br>The 99 Names of Allah<img src="honorific.svg" alt="ﷻ"></h1>
+  <p>Arabic, English &amp; Urdu.</p>
+  <div class="phone"><img src="ready/hero.png" alt="Hero"></div>
 </section>
 <section id="s2">
-  <h1>Meanings in<em>English &amp; Urdu</em></h1>
-  <img class="phone" src="composed/meanings.png" alt="Al-Wadud, the Loving, with its Urdu meaning">
+  <h1><strong>All 99 Names.</strong><br>And a new one every day</h1>
+  <p>Memorise them, one by one.</p>
+  <div class="phone"><img src="ready/daily.png" alt="Daily"></div>
 </section>
 <section id="s3">
-  <h1>Share a Name<em>as a picture</em></h1>
-  <img class="phone" src="composed/share.png" alt="A Name open in the app">
-  <div class="share" aria-hidden="true"></div>
-  <img class="picture" src="device/pixel/picture.png" alt="The picture created by the app">
+  <h1><strong>Learn by heart.</strong><br>With flashcards</h1>
+  <p>Tap to see the Arabic.</p>
+  <div class="phone"><img src="ready/flash.png" alt="Flash"></div>
 </section>
 <section id="s4">
-  <h1>Memorise with<em>flashcards</em></h1>
-  <img class="phone" src="composed/flash.png" alt="A turned flashcard and learning progress">
+  <h1><strong>Keep count.</strong><br>As you recite each Name</h1>
+  <p>33, 99, 100 or endless.</p>
+  <div class="phone"><img src="ready/tasbeeh.png" alt="Tasbeeh"></div>
 </section>
 <section id="s5">
-  <h1>Keep count<em>as you recite</em></h1>
-  <img class="phone" src="composed/tasbeeh.png" alt="Tasbeeh counter in use">
+  <h1><strong>Find a Name.</strong><br>Search by its meaning</h1>
+  <p>Type “Giver”, find Al-Basit.</p>
+  <div class="phone"><img src="ready/search.png" alt="Search"></div>
 </section>
 <section id="s6">
-  <h1>One Name<em>every day</em></h1>
-  <img class="phone" src="composed/daily.png" alt="Al-Alim on the Name of the day card">
-  <div class="card" aria-hidden="true"></div>
+  <h1><strong>Share a Name.</strong><br>As a beautiful picture</h1>
+  <p>Send it to family and friends.</p>
+  <img class="picture" src="device/pixel/picture.png" alt="Al-Alim in Arabic with English and Urdu meanings">
 </section>
 <section id="s7">
-  <h1>Find a Name<em>by meaning</em></h1>
-  <img class="phone" src="composed/search.png" alt="Searching for Giver finds two Names">
+  <h1><strong>Favourites.</strong><br>Keep the Names you love</h1>
+  <p>Find them again in one tap.</p>
+  <div class="phone"><img src="ready/favourites.png" alt="Favourites"></div>
 </section>
 <section id="s8">
-  <h1>Read by day<em>or by night</em></h1>
-  <img class="phone" src="composed/modes.png" alt="The list of Names in light and dark themes">
+  <h1><strong>Day or night.</strong><br>With a calm dark mode</h1>
+  <p>Easy on your eyes.</p>
+  <div class="phone"><img src="ready/dark.png" alt="Dark"></div>
 </section>
-
-<!-- Keep the headline and the Pixel's Ar-Rahman text inside the central 16:9 crop. -->
 <aside class="fg" id="fg">
   <svg class="landscape" width="1024" height="500" aria-hidden="true">
-    <use href="sky.svg#landscape" transform="scale(.475 .349)"/>
+    <path fill="#193da7" d="M0 360Q190 280 535 423T1024 340V500H0Z"/>
+    <path fill="#0e2584" d="M0 416Q215 500 572 406T1024 444V500H0Z"/>
     <g fill="#f3cf90">
       <use href="sky.svg#star" transform="translate(92 124) scale(.48)"/>
       <use href="sky.svg#star" transform="translate(567 74) scale(.4)"/>
@@ -148,14 +129,14 @@ section::before {
       <mask id="glow"><rect width="280" height="237" fill="url(#fade)"/></mask>
       <image id="screen" href="device/pixel/hero.png" width="1440" height="2942"/>
     </defs>
-    <use href="#arch" stroke="url(#trim)" stroke-width="19" fill="#ebe5d7"/>
-    <use href="#arch" stroke="#192939" stroke-width="13" fill="none"/>
-    <use href="#arch" fill="#ebe5d7"/>
+    <use href="#arch" stroke="url(#trim)" stroke-width="19" fill="#edf2fc"/>
+    <use href="#arch" stroke="#102d94" stroke-width="13" fill="none"/>
+    <use href="#arch" fill="#edf2fc"/>
     <!-- Use the three original text regions so the Arabic and Urdu keep their exact shaping. -->
     <g clip-path="url(#inside)">
       <g mask="url(#glow)"><use href="#screen" transform="translate(-141 -115) scale(.39)"/></g>
-      <path d="M66 216H128M152 216H214" stroke="#ae874b"/>
-      <path d="M140 209L147 216 140 223 133 216Z" fill="#916a31"/>
+      <path d="M66 216H128M152 216H214" stroke="#006e78"/>
+      <path d="M140 209L147 216 140 223 133 216Z" fill="#ae6a0b"/>
       <svg x="10" y="232" width="260" height="80" viewBox="256 1093 928 286">
         <use href="#screen"/>
       </svg>

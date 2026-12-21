@@ -1,55 +1,63 @@
 # Google Play screenshots
 
-[Preview all eight screenshots](preview.html) · [Upload files](../playstore/) · [Alt text](../playstore/alt-text.txt)
+[Preview the eight screenshots](preview.html) · [Upload files](../playstore/) · [Alt text](../playstore/alt-text.txt)
 
-The phone screenshots are 1620 × 2880 RGB PNGs, numbered in upload order.
-The first three show the 99 Names, English and Urdu meanings, and sharing a
-Name as a picture. The feature graphic is a separate 1024 × 500 image.
+The Porcelain listing uses real Pixel 4 XL captures in a simple CSS phone
+frame. The headings and underline follow the most recent SubPal layout.
+The first panel's honorific is an outline from Amiri Bold. The shared
+picture in panel 6 comes directly from the app.
 
 ## Rebuild
 
-Use Python 3 with NumPy, OpenCV and Pillow, plus Google Chrome and ImageMagick.
-Put the [full Google Sans variable font](../../native/tool/fonts_src/README.md)
-in `native/tool/fonts_src/`. From `store/listing/`, run
+Use Python 3 with NumPy and Pillow, Google Chrome, ImageMagick and the
+[full Google Sans variable font](../../native/tool/fonts_src/README.md).
+Run these commands from `store/listing/`.
 
 ```sh
 ./prepare.sh
 ./render.sh
 cp out/0[1-8].png ../playstore/
-./readme-images.sh
-```
-
-The preparation script adds clean status bars in `ready/` and maps the screens
-onto the photo frames in `composed/`. Only the cover uses the hand-held frame.
-Open `index.html#s3` to inspect a single panel.
-
-## Feature graphic
-
-Open `index.html#fg` to see the banner. The arch uses the Arabic, English and
-Urdu text directly from `device/pixel/hero.png`. Check all three crops whenever
-you replace that capture. To update just the banner, run
-
-```sh
-./render.sh --banner
 cp out/feature-graphic.png ../playstore/feature_graphic.png
 ./readme-images.sh
 ```
 
-## Refresh a capture
+The last step builds the README icon from `store/app_icon.png` and creates
+the rounded banner and joined screenshot row from the Play Store uploads.
 
-The eight screens in `device/pixel/` came from a Pixel 4 XL at 1440 × 3040
-and 560 dpi. With the appropriate screen open, capture it without the original
-98-pixel status bar. For example, from this directory run
+The eight uploads are 1620 × 2880 RGB PNGs, in order. Use `index.html#s3` to
+inspect a panel. `./prepare.sh --photos` also builds the older photo frames
+with OpenCV. They are independent of the current listing.
+
+## Refresh the captures
+
+The originals in `device/pixel/` use 1440 × 3040 at 560 dpi. Crop off the
+98-pixel status bar. The preparation script adds a clean bar on the matching
+background. For example, with Ar-Rahman open in light mode, run
 
 ```sh
 adb exec-out screencap -p | magick png:- -chop 0x98 +repage -strip PNG24:device/pixel/hero.png
 ```
 
-The Share button and daily card use crops of `share.png` and `daily.png`.
-Check their positions in panels 3 and 6 after replacing either capture.
-For `picture.png`, open Share on Al-Alim in light mode. The debug app writes
-the 1080 × 1350 picture to `cache/share/99-names-19-al-alim.png`.
+| Panel | Source | State |
+| --- | --- | --- |
+| 1 | hero | Ar-Rahman, light |
+| 2 | daily | Home, light |
+| 3 | flash | As-Salam, meaning visible, four learned |
+| 4 | tasbeeh | Ar-Rahman, 21 of 33, dark |
+| 5 | search | Giver, keyboard hidden |
+| 6 | picture | Al-Alim shared picture, 1080 × 1350 |
+| 7 | favourites | Four saved Names, light |
+| 8 | dark | Home, dark |
 
-The 1080 × 2400 captures directly under `device/` supply the website phones.
-The website builds its frames with
-[`phones.sh`](../../website/scripts/phones.sh).
+For the shared picture, the debug app writes
+`cache/share/99-names-19-al-alim.png` when sharing Al-Alim. Keep the shared
+picture at full resolution without a status bar.
+
+## Feature graphic
+
+Open `index.html#fg` to inspect the 1024 × 500 banner. The arch uses three
+crops from `device/pixel/hero.png`. Check the Arabic, English and Urdu when
+replacing that capture. Use `./render.sh --banner` to rebuild just the banner.
+
+The 1080 × 2400 captures directly under `device/` feed the separate website
+phone frames built by [phones.sh](../../website/scripts/phones.sh).
