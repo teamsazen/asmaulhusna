@@ -21,8 +21,8 @@ cp out/feature-graphic.png ../playstore/feature_graphic.png
 ./readme-images.sh
 ```
 
-The last step builds the README icon from `store/app_icon.png`, rounds the
-README banner and joins the Play screenshots into a seamless four-column grid.
+The last step builds the README icon from `store/app_icon.png`, copies the
+banner and resizes the eight screenshots for a seamless four-column grid.
 
 The eight uploads are 1620 × 2880 RGB PNGs, in order. Use `index.html#s3` to
 inspect a panel. `./prepare.sh --photos` also builds the older photo frames

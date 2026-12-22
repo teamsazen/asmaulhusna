@@ -26,9 +26,10 @@
 
 ## Trusted sources
 
-The Arabic and the order of the Names come from Jami at-Tirmidhi 3507. The
-English and Urdu meanings come from its published translations, not machine
-translation.
+For the list of Names in Arabic and English, see
+[Jamiʿ at-Tirmidhi 3507 on Sunnah.com](https://sunnah.com/tirmidhi:3507).
+The app also includes Al-Ahad (67) between Al-Wahid and As-Samad.
+The English and Urdu meanings come from published translations.
 
 ## Website
 
@@ -43,13 +44,11 @@ example which screens are opened. See the
 
 ## Fonts & credits
 
-| Font | Used for | Source | Licence |
-|---|---|---|---|
-| Harmattan | Arabic | [Google Fonts](https://fonts.google.com/specimen/Harmattan) | SIL OFL 1.1 · SIL International |
-| Jameel Noori Nastaleeq | Urdu | [urdufonts.net](https://urdufonts.net/fonts/jameel-noori-nastaleeq-regular) | Free of charge for Urdu lovers |
-| Google Sans | Text | [Google Fonts](https://fonts.google.com/specimen/Google+Sans) | SIL OFL 1.1 |
+**Arabic** · [Harmattan](https://fonts.google.com/specimen/Harmattan) by SIL International · SIL OFL 1.1<br>
+**Urdu** · [Jameel Noori Nastaleeq](https://urdufonts.net/fonts/jameel-noori-nastaleeq-regular) · Free of charge for Urdu lovers<br>
+**Interface** · [Google Sans](https://fonts.google.com/specimen/Google+Sans) · SIL OFL 1.1
 
-The same credits appear in the app under Settings → Fonts & credits.
+<sub>In the app, see Settings → Licences &amp; credits.</sub>
 
 ## License & Branding
 
