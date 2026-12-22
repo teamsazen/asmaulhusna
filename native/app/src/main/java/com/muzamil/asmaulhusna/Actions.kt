@@ -21,7 +21,7 @@ object Actions {
 
     fun share(context: Context) {
         Analytics.log("share_app")
-        val text = "99 Names - Asmaul Husna\nhttps://play.google.com/store/apps/details?id=$PACKAGE"
+        val text = "Asma'ul Husna: 99 Names\nhttps://play.google.com/store/apps/details?id=$PACKAGE"
         start(context, Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null))
     }
 

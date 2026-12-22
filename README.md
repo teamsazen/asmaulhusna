@@ -1,6 +1,6 @@
 <div align="center">
-  <p><a href="https://play.google.com/store/apps/details?id=com.muzamil.asmaulhusna"><img src=".github/readme/pixel/icon.png" alt="99 Names app icon with blue Arabic calligraphy and tulips on ivory porcelain" width="112" height="112"></a></p>
-  <h1>99 Names - Asma'ul Husna</h1>
+  <p><a href="https://play.google.com/store/apps/details?id=com.muzamil.asmaulhusna"><img src=".github/readme/pixel/icon.png" alt="Asma'ul Husna: 99 Names app icon with blue Arabic calligraphy and tulips on ivory porcelain" width="112" height="112"></a></p>
+  <h1>Asma'ul Husna: 99 Names</h1>
   <p>Read the 99 Names of Allah in Arabic with transliteration and meanings in English and Urdu.<br>Memorize the Names with flashcards and count your dhikr with the built-in tasbih.</p>
   <p><a href="https://play.google.com/store/apps/details?id=com.muzamil.asmaulhusna"><img src=".github/readme/google-play.svg" alt="Google Play" width="220" height="60"></a></p>
 </div>
@@ -31,12 +31,18 @@ The English and Urdu meanings come from published translations.
 
 ## Website
 
-Every Name has its own page on [99.teamsazen.com](https://99.teamsazen.com).
+[99.teamsazen.com](https://99.teamsazen.com) has the app's features in your
+browser: read and search the Names, keep favourites, memorise with flashcards,
+count your tasbeeh and share a Name as a picture. Every Name has its own page.
+
+It also has [Asma'un Nabi ﷺ](https://99.teamsazen.com/asmaun-nabi/): the names
+and descriptions of the Prophet ﷺ found in the Qur'an, Sahih al-Bukhari and
+Sahih Muslim, each with its reference.
 
 ## Privacy
 
-No account, and no name, email or other personal information is asked for. On
-Android the app sends anonymous usage statistics to Firebase Analytics, for
+No account, and no name, email or other personal information is asked for. The
+app and the website send anonymous usage statistics to Firebase Analytics, for
 example which screens are opened. See the
 [privacy policy](https://99.teamsazen.com/privacy/).
 
@@ -52,9 +58,9 @@ example which screens are opened. See the
 
 The source code is licensed under [MIT](LICENSE): use, modify, and share all or part of it, including commercially, while keeping the required copyright and license notices.
 
-The **99 Names name, logos, app icons, and branded artwork are not licensed for reuse as your own app branding**. Published forks should use their own identity unless permission is granted. See the [branding policy](BRANDING.md); third-party content retains its own terms.
+The **Asma'ul Husna: 99 Names name, logos, app icons, and branded artwork are not licensed for reuse as your own app branding**. Published forks should use their own identity unless permission is granted. See the [branding policy](BRANDING.md); third-party content retains its own terms.
 
-99 Names is fully free. To improve the official app under the 99 Names name, contributions here are always welcome.
+Asma'ul Husna: 99 Names is fully free. To improve the official app under its name, contributions here are always welcome.
 
 ## Contributing
 

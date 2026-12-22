@@ -1,4 +1,4 @@
-# Play Store listing: 99 Names – Asmaul Husna 2.1.1
+# Play Store listing: Asma'ul Husna: 99 Names 2.1.1
 
 Package `com.muzamil.asmaulhusna` · versionCode 6 · versionName 2.1.1 (the native Kotlin app
 in `native/`, signed with the same upload key as 1.0.0).
@@ -12,7 +12,7 @@ https://99.teamsazen.com/privacy/
 ## App name (max 30)
 
 ```
-99 Names - Asmaul Husna
+Asma'ul Husna: 99 Names
 ```
 
 ## Short description (max 80)
@@ -24,7 +24,7 @@ The 99 Names of Allah in Arabic, with English & Urdu meanings. Works offline.
 ## Full description (max 4000)
 
 ```
-99 Names brings you the 99 Beautiful Names of Allah in a calm, simple app that you can open anytime, anywhere. Each Name is shown in clear Arabic with full harakat, with its transliteration and English and Urdu meanings.
+Asma'ul Husna: 99 Names brings you the 99 Beautiful Names of Allah in a calm, simple app that you can open anytime, anywhere. Each Name is shown in clear Arabic with full harakat, with its transliteration and English and Urdu meanings.
 
 "To Allah belong the most beautiful names, so call upon Him by them." (Al-A'raf 7:180)
 
@@ -70,7 +70,7 @@ LIGHT, PRIVATE AND OFFLINE
 • No account, no sign-up and no ads
 • Your favourites and settings stay on your phone
 
-Whether you are memorising the 99 Names, teaching them to your children or simply want to remember Allah through His Names during the day, 99 Names keeps them with you, beautifully and quietly.
+Whether you are memorising the 99 Names, teaching them to your children or simply want to remember Allah through His Names during the day, Asma'ul Husna keeps them with you, beautifully and quietly.
 ```
 
 ## Release notes, en-US (max 500)
