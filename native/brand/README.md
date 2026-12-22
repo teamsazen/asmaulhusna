@@ -32,5 +32,5 @@ stacked اسماء الحسنیٰ in `wordmark.svg` and the white and bronze ver
 derive from Jameel Noori Nastaleeq. Preserve the proportions and diacritics.
 The project's branding policy and third-party font terms apply.
 
-`nabi-porcelain.png` is the green tile for Asma'un Nabi (the website's green pages): the
+`nabi-porcelain.png` is the green tile for Asma'un Nabi (a separate app planned for later; its sourced names are in `nabi-names.json`): the
 Porcelain artwork recoloured, with محمد in [Amiri Bold](https://fonts.google.com/specimen/Amiri) (SIL OFL 1.1).

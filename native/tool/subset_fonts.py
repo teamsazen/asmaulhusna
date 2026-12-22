@@ -1,15 +1,14 @@
 """Trims the fonts to what the app and the website actually draw.
 
-Run after changing any text in the app (native/) or the website's Arabic or Urdu:
+Run after changing any text in the app (native/) or the website's Urdu:
     pip install fonttools uharfbuzz brotli
     python3 native/tool/subset_fonts.py          (add --web to redo only the website's fonts)
 
 Full source fonts are not committed; download them into native/tool/fonts_src/
 (see native/tool/fonts_src/README.md). Writes:
 - native/app/src/main/res/font/: google_sans_*.ttf, harmattan.ttf, nastaleeq.ttf
-- website/public/fonts/: google-sans.woff2, harmattan.woff2, honorific.woff2, nastaleeq.ttf
+- website/public/fonts/: google-sans.woff2, nastaleeq.ttf
 """
-import json
 import pathlib
 import re
 import sys
@@ -30,7 +29,6 @@ kotlin = "".join(
 )
 literals = [m.replace('\\"', '"') for m in re.findall(r'"((?:[^"\\\n]|\\.)*)"', kotlin)]
 web_text = "".join(p.read_text(encoding="utf-8") for p in [*(root / "website" / "src").glob("*.html"), root / "website" / "build.mjs"])
-nabi = json.loads((root / "website" / "src" / "nabi.json").read_text(encoding="utf-8"))
 
 ascii_ = "".join(chr(c) for c in range(0x20, 0x7F))
 # Every non-Arabic character in the app's text (·, —, ∞…) for Google Sans.
@@ -46,7 +44,7 @@ urdu_letters = "[ےہیکگںٹڈڑھ]"
 # Every Name's Urdu meaning counts even without those letters (غالب, سچا, وارث…).
 urdu_names = re.findall(r'DivineName\(\s*\d+,(?:\s*"[^"]*",){3}\s*"([^"]*)"', names_kt)
 urdu_app = urdu_names + [s for s in literals if re.search(urdu_letters, s) and s not in urdu_names]
-urdu_web = [s for s in re.findall(r'lang="ur"[^>]*>([^<]+)<', web_text) if "{" not in s] + [n["urdu"] for n in nabi]
+urdu_web = [s for s in re.findall(r'lang="ur"[^>]*>([^<]+)<', web_text) if "{" not in s]
 
 
 def options():
@@ -145,14 +143,11 @@ save(web_sans, web_fonts / "google-sans.woff2", sans.stat().st_size, "woff2")
 harmattan = src / "Harmattan-Regular.ttf"
 if not web_only:
     subset_chars(harmattan, arabic, app_fonts / "harmattan.ttf")
-subset_chars(harmattan, arabic + "".join(n["arabic"] for n in nabi), web_fonts / "harmattan.woff2", "woff2")
-# Only the ﷺ, which the website's Google Sans does not have.
-subset_chars(sans, "\uFDFA", web_fonts / "honorific.woff2", "woff2")
 
 nastaleeq = src / "JameelNooriNastaleeq.ttf"
 if not web_only:
     subset_shaped(nastaleeq, urdu_app, app_fonts / "nastaleeq.ttf")
-subset_shaped(nastaleeq, urdu_app + urdu_web, web_fonts / "nastaleeq.ttf")
+subset_shaped(nastaleeq, urdu_web, web_fonts / "nastaleeq.ttf")
 
 # Every character the app draws in Urdu must be in the trimmed font.
 cmap = TTFont(str(app_fonts / "nastaleeq.ttf")).getBestCmap()

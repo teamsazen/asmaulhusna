@@ -1,0 +1,6 @@
+# 99.teamsazen.com moved to asmaulhusna.teamsazen.com. Pages that no longer exist go to its home page.
+/privacy/* https://asmaulhusna.teamsazen.com/privacy/ 301
+/privacy https://asmaulhusna.teamsazen.com/privacy/ 301
+/terms/* https://asmaulhusna.teamsazen.com/terms/ 301
+/terms https://asmaulhusna.teamsazen.com/terms/ 301
+/* https://asmaulhusna.teamsazen.com/ 301

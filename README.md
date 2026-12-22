@@ -31,20 +31,15 @@ The English and Urdu meanings come from published translations.
 
 ## Website
 
-[99.teamsazen.com](https://99.teamsazen.com) has the app's features in your
-browser: read and search the Names, keep favourites, memorise with flashcards,
-count your tasbeeh and share a Name as a picture. Every Name has its own page.
-
-It also has [Asma'un Nabi ﷺ](https://99.teamsazen.com/asmaun-nabi/): the names
-and descriptions of the Prophet ﷺ found in the Qur'an, Sahih al-Bukhari and
-Sahih Muslim, each with its reference.
+[asmaulhusna.teamsazen.com](https://asmaulhusna.teamsazen.com) shows what the app
+does, with its screens and a link to Google Play.
 
 ## Privacy
 
 No account, and no name, email or other personal information is asked for. The
-app and the website send anonymous usage statistics to Firebase Analytics, for
-example which screens are opened. See the
-[privacy policy](https://99.teamsazen.com/privacy/).
+app sends anonymous usage statistics to Firebase Analytics, for example which
+screens are opened; the website has no analytics. See the
+[privacy policy](https://asmaulhusna.teamsazen.com/privacy/).
 
 ## Fonts & credits
 

@@ -16,7 +16,7 @@ import java.io.File
 /** Share, rate, other apps and website pages: plain intents, no extra libraries. */
 object Actions {
     private const val PACKAGE = "com.muzamil.asmaulhusna"
-    private const val SITE = "https://99.teamsazen.com"
+    private const val SITE = "https://asmaulhusna.teamsazen.com"
     private const val SAZEN = "https://teamsazen.com"
 
     fun share(context: Context) {
@@ -26,7 +26,7 @@ object Actions {
     }
 
     /**
-     * Shares a Name as a picture (NameImage) with a short caption and its page on the
+     * Shares a Name as a picture (NameImage) with a short caption and the
      * website. The picture is written to the cache and handed out through FileProvider.
      */
     fun shareName(context: Context, name: DivineName, palette: Palette) {
@@ -38,7 +38,7 @@ object Actions {
             file.outputStream().use { NameImage.draw(context, name, palette).compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
             FileProvider.getUriForFile(context, "${context.packageName}.files", file)
         }.getOrNull()
-        val text = "${name.transliteration} (${name.arabic}): ${name.english}\n$SITE/names/${name.slug}"
+        val text = "${name.transliteration} (${name.arabic}): ${name.english}\n$SITE"
         val send = Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_TEXT, text)
         if (uri != null) {
             send.setType("image/png").putExtra(Intent.EXTRA_STREAM, uri)

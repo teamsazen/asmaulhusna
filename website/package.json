@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "deploy": "node build.mjs && CLOUDFLARE_ACCOUNT_ID=4b0b31e413a1eee6c5d802cbf68001d4 wrangler pages deploy dist --project-name 99asmaulhusna --branch main"
+    "deploy": "node build.mjs && CLOUDFLARE_ACCOUNT_ID=4b0b31e413a1eee6c5d802cbf68001d4 wrangler deploy",
+    "deploy:old-domain": "cd old-domain && CLOUDFLARE_ACCOUNT_ID=4b0b31e413a1eee6c5d802cbf68001d4 wrangler pages deploy . --project-name 99asmaulhusna --branch main"
   },
   "devDependencies": {
     "wrangler": "^4.151.3"

@@ -58,7 +58,7 @@ object NameImage {
         c.drawText(name.transliteration, w / 2, 878f, fit(text(fonts.bold, 80f, p.title), name.transliteration, w - 160f))
         c.drawText(name.english, w / 2, 963f, fit(text(fonts.regular, 48f, p.muted), name.english, w - 160f))
         drawCentred(c, name.urdu, w / 2, 1092f, fit(text(fonts.urdu, 76f, p.title), name.urdu, w - 200f))
-        c.drawText("99.teamsazen.com", w / 2, 1270f, text(fonts.semibold, 32f, p.teal))
+        c.drawText("asmaulhusna.teamsazen.com", w / 2, 1270f, text(fonts.semibold, 32f, p.teal))
         return bitmap
     }
 

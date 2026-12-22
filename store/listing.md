@@ -6,7 +6,7 @@ in `native/`, signed with the same upload key as 1.0.0).
 ## Privacy policy URL
 
 ```
-https://99.teamsazen.com/privacy/
+https://asmaulhusna.teamsazen.com/privacy/
 ```
 
 ## App name (max 30)
