@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="220" height="60" viewBox="0 0 220 60">
   <title>Google Play</title>
-  <rect x="1" y="1" width="218" height="58" rx="14" fill="#080808" stroke="#a6a6a6"/>
+  <rect x="1" y="1" width="218" height="58" fill="#080808" stroke="#a6a6a6"/>
   <g transform="translate(15 12) scale(1.5)">
     <path fill="#4285f4" d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l9.9-10.2z"/>
     <path fill="#ea4335" d="M14.8 13.3l2.9 2.9-11.6 6.6c-.4.2-.8.3-1.1.2z"/>

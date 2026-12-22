@@ -6,9 +6,7 @@ cd "$(dirname "$0")/../.."
 out=.github/readme/pixel
 mkdir -p "$out/row"
 
-magick store/app_icon.png \
-  \( -size 512x512 xc:black -fill white -draw 'roundrectangle 0,0 511,511 64,64' \) \
-  -alpha off -compose CopyOpacity -composite -resize 256x256 -strip "$out/icon.png"
+magick store/app_icon.png -resize 256x256 -strip "$out/icon.png"
 
 # A fresh checkout already has the README banner. Only replace it after a render.
 if [ -f store/listing/out/readme-banner.png ]; then
