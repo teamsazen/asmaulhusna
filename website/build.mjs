@@ -27,11 +27,11 @@ const [layout, index, missing, privacy, terms, css, js, altText] = await Promise
 await rm(dist, { recursive: true, force: true });
 await cp(path.join(here, 'public'), dist, { recursive: true });
 
-// {{PHONE file class "alt" eager}}: a screen in the phone frame (scripts/phones.sh).
-// "daily/dark" shows the first in the light theme and the second in the dark one.
-const phone = (_, files, cls, alt, eager) => {
-  const pics = files.split('/').map((file, i, all) =>
-    `<img${all.length > 1 ? ` class="${i ? 'th-dark' : 'th-light'}"` : ''} src="/img/phone/${file}.webp" alt="${alt}" width="780" height="1570" ${eager ? '' : 'loading="lazy" '}decoding="async">`);
+// {{PHONE screen class "alt" eager}}: a screen in the phone frame (scripts/phones.sh), as it
+// looks in the light and in the dark theme; the page shows the one that matches.
+const phone = (_, screen, cls, alt, eager) => {
+  const pics = ['light', 'dark'].map((theme) =>
+    `<img class="th-${theme}" src="/img/phone/${screen}-${theme}.webp" alt="${alt}" width="780" height="1570" ${eager ? '' : 'loading="lazy" '}decoding="async">`);
   return `<div class="phone ${cls}">${pics.join('')}</div>`;
 };
 const marquee = ['Name of the day', 'Memorise', 'Tasbeeh', '<i lang="ur">اردو</i>', 'Favourites', 'Share as a picture', 'Daily reminder', 'Widget'];
@@ -39,7 +39,7 @@ const marquee = ['Name of the day', 'Memorise', 'Tasbeeh', '<i lang="ur">ارد�
 const alts = [...altText.matchAll(/^(\d\d)\s+(.+)$/gm)];
 if (alts.length !== 8) throw new Error(`Expected 8 descriptions in alt-text.txt, found ${alts.length}`);
 
-const home = fill(index.replace(/\{\{PHONE ([\w/]+) ([\w-]+) "([^"]*)"( eager)?\}\}/g, phone), {
+const home = fill(index.replace(/\{\{PHONE (\w+) ([\w-]+) "([^"]*)"( eager)?\}\}/g, phone), {
   DOWNLOAD: `<a class="dl-btn" href="${PLAY}" rel="noopener" aria-label="Download ${NAME} for Android, free on Google Play"><svg class="dl-icon" aria-hidden="true"><use href="#gp-logo"/></svg><span class="dl-text"><small>Free on Google Play</small><b>Android</b></span><svg class="ic dl-arrow" aria-hidden="true"><use href="#i-down"/></svg></a>`,
   MARQUEE: marquee.map((t) => `<span>${t}</span>`).join(''),
   SHOTS: alts.map(([, id, alt]) => `      <img src="/img/app/${id}.webp" alt="${esc(alt)}" width="540" height="960" loading="lazy" decoding="async">`).join('\n'),

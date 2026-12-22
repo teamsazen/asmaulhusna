@@ -1,23 +1,23 @@
 /* Asma'ul Husna: 99 Names, the app's landing page. The Sazen layout (floating glass pill,
-   phones in a real frame, a marquee, a deep card) with the app's flowers (native/…/ui/Tulips.kt).
+   phones in a real frame, a marquee) with the app's flowers (native/…/ui/Tulips.kt).
    Backgrounds, cards, lines and shadows are plain white, black and grey; the app's blue is
    only for items: buttons, highlights, flowers. */
 @font-face { font-family: "Plus Jakarta Sans"; src: url("/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: "Nastaleeq"; src: url("/fonts/nastaleeq.ttf") format("truetype"); font-display: swap; }
 
 :root {
-  --bg: #FFFFFF; --surface: #F5F5F5; --ink: #111111; --muted: #5C5C5C; --line: #E3E3E3;
+  --bg: #FFFFFF; --surface: #F5F5F5; --ink: #111111; --muted: #5C5C5C; --line: #E3E3E3; --hover: rgba(0, 0, 0, .06);
   --accent: #102D9C; --accent-edge: #0B2178; --on-accent: #FFFFFF;
-  --leaf: #006E78; --gold: #AE6A0B; --deep: #111111;
+  --leaf: #006E78; --gold: #AE6A0B;
   --glass: rgba(255, 255, 255, .78); --glass-line: rgba(0, 0, 0, .08); --shadow: rgba(0, 0, 0, .22);
   --ease: cubic-bezier(.16, 1, .3, 1);
   --gutter: clamp(16px, 3.4vw, 64px); --r-card: clamp(28px, 3.2vw, 44px);
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #0A0A0A; --surface: #171717; --ink: #FAFAFA; --muted: #B3B3B3; --line: #2E2E2E;
+  --bg: #0A0A0A; --surface: #171717; --ink: #FAFAFA; --muted: #B3B3B3; --line: #2E2E2E; --hover: rgba(255, 255, 255, .1);
   --accent: #A9C6FF; --accent-edge: #C8DAFF; --on-accent: #081638;
-  --leaf: #6ADBDD; --gold: #FFD083; --deep: #171717;
+  --leaf: #6ADBDD; --gold: #FFD083;
   --glass: rgba(23, 23, 23, .78); --glass-line: rgba(255, 255, 255, .1); --shadow: rgba(0, 0, 0, .6);
   color-scheme: dark;
 }
@@ -43,30 +43,38 @@ a:hover { color: var(--accent-edge); }
   position: fixed; inset: 0 0 auto; z-index: 30; display: flex; justify-content: center; pointer-events: none;
   padding: calc(14px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
 }
-.navpill, .theme-btn {
+.navpill {
   pointer-events: auto; background: var(--glass); border: 1px solid var(--glass-line);
   backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); box-shadow: 0 10px 40px -18px rgba(0, 0, 0, .35);
 }
-.navpill { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); max-width: 100%; padding: 7px 7px 7px 10px; border-radius: 999px; }
+.navpill { display: flex; align-items: center; gap: clamp(10px, 1.4vw, 20px); max-width: 100%; padding: 7px 7px 7px 10px; border-radius: 999px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; font-size: 17px; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
 .brand:hover { color: var(--ink); }
-.brand img { width: 36px; height: 36px; border-radius: 10px; }
+.brand img { width: 40px; height: 40px; border-radius: 50%; }
 .brand-text { display: grid; line-height: 1.12; }
 .brand-text small { font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
-.nav { display: flex; gap: clamp(14px, 1.8vw, 24px); }
-.nav a { color: var(--muted); font-weight: 600; font-size: 14.5px; text-decoration: none; transition: color .2s ease; }
-.nav a:hover { color: var(--ink); }
+.nav { display: flex; gap: 2px; }
+.nav a { padding: 9px 13px; border-radius: 999px; color: var(--muted); font-weight: 600; font-size: 14.5px; line-height: 1.3; text-decoration: none; transition: color .3s ease, background-color .3s ease; }
+.nav a:hover, .nav a[aria-current] { color: var(--ink); background: var(--hover); }
+.tools { display: flex; align-items: center; gap: 2px; }
+.tool { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 44px; height: 44px; padding: 0 11px; border: 0; border-radius: 999px; background: none; color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1; text-decoration: none; cursor: pointer; transition: background-color .3s ease; }
+.tool:hover { color: var(--ink); background: var(--hover); }
+.tool svg { width: 21px; height: 21px; flex: none; fill: currentColor; }
+.stars { display: inline-flex; align-items: center; gap: 4px; }
+.stars svg { width: 15px; height: 15px; fill: var(--gold); }
+.stars:not(.on) { display: none; }
 .nav-dl {
   display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px 0 16px; border-radius: 999px; background: var(--accent); color: var(--on-accent);
   font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap; transition: background-color .2s ease, transform .35s var(--ease);
 }
 .nav-dl:hover { background: var(--accent-edge); color: var(--on-accent); transform: translateY(-1px); }
-.theme-btn { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); width: 60px; height: 60px; padding: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center; color: var(--ink); }
-.theme-btn svg { grid-area: 1 / 1; width: 22px; height: 22px; transition: transform .32s var(--ease), opacity .25s ease; }
-.tb-sun { fill: var(--gold); stroke: var(--gold); stroke-width: 2; stroke-linecap: round; }
-.tb-moon { fill: currentColor; opacity: 0; transform: rotate(-90deg) scale(.5); }
-.theme-btn[aria-pressed="true"] .tb-sun { opacity: 0; transform: rotate(90deg) scale(.5); }
-.theme-btn[aria-pressed="true"] .tb-moon { opacity: 1; transform: none; }
+/* Light and dark simply fade into each other, the page and the sign alike. */
+.theme-btn { display: grid; place-items: center; }
+.theme-btn svg { grid-area: 1 / 1; transition: opacity .4s ease; }
+.theme-btn .tb-sun { stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.tb-moon, .theme-btn[aria-pressed="true"] .tb-sun { opacity: 0; }
+.theme-btn[aria-pressed="true"] .tb-moon { opacity: 1; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; animation-timing-function: ease; }
 html:not(.js) .theme-btn { display: none; }
 
 /* ---------- Type ---------- */
@@ -83,12 +91,12 @@ section { padding-block: clamp(48px, 7vw, 100px); }
 
 /* ---------- Download: the same store card as rafeeq.teamsazen.com ---------- */
 .dl-btn {
-  display: flex; align-items: center; gap: 14px; width: min(100%, 330px); height: 76px; padding: 0 20px 0 18px; border-radius: 20px; background: var(--surface); color: var(--ink);
+  display: flex; align-items: center; gap: 14px; width: min(100%, 330px); height: 76px; padding: 0 20px 0 18px; border-radius: 20px; background: var(--bg); color: var(--ink);
   border: 1.5px solid var(--line); text-align: left; text-decoration: none; transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .25s ease;
 }
 .dl-btn:hover { color: var(--ink); transform: translateY(-2px); border-color: var(--muted); box-shadow: 0 16px 32px -20px var(--shadow); }
 .dl-btn:active { transform: scale(.98); }
-.dl-icon { width: 36px; height: 36px; flex: none; }
+.dl-icon { width: 44px; height: 44px; flex: none; }
 .dl-text { display: grid; line-height: 1.2; white-space: nowrap; }
 .dl-text small { font-size: 13.5px; font-weight: 600; color: var(--muted); }
 .dl-text b { font-size: 21px; letter-spacing: -.015em; }
@@ -99,7 +107,7 @@ section { padding-block: clamp(48px, 7vw, 100px); }
 .phone img { width: 100%; filter: drop-shadow(0 24px 30px var(--shadow)); }
 .hero { padding-block: calc(120px + env(safe-area-inset-top)) 0; overflow: hidden; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
-.tag { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px; padding: 5px 16px 5px 5px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--accent); font-size: 14.5px; font-weight: 700; }
+.tag { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px; padding: 5px 16px 5px 5px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--accent); font-size: 14.5px; font-weight: 700; }
 .tag img { width: 34px; height: 34px; border-radius: 50%; }
 .ticks { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 24px 0 0; padding: 0; list-style: none; font-size: 15px; font-weight: 700; }
 .ticks li { display: inline-flex; align-items: center; gap: 8px; }
@@ -128,25 +136,20 @@ section { padding-block: clamp(48px, 7vw, 100px); }
 .pair .ph-main { position: relative; z-index: 2; }
 .pair .ph-side { width: clamp(180px, 18vw, 250px); margin-left: -36px; }
 .ph-solo { width: clamp(240px, 24vw, 320px); margin-inline: auto; }
+/* From the menu, the tasbeeh stops with its phone in the middle of the space under the header. */
+@media (min-width: 1001px) {
+  #tasbeeh { --phone: calc(clamp(240px, 24vw, 320px) * 2.013); scroll-margin-top: calc(max(108px, 50vh + 44px - var(--phone) / 2) - 90px - clamp(48px, 7vw, 100px)); }
+}
 .facts-list { list-style: none; padding: 0; margin: 28px 0 0; max-width: 540px; }
 .facts-list li { padding: 14px 0; border-top: 1px solid var(--line); color: var(--muted); }
 .facts-list li:last-child { border-bottom: 1px solid var(--line); }
 .facts-list b { color: var(--ink); }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 26px 0 0; }
-.chips li { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-weight: 700; font-size: 15px; }
+.chips li { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); font-weight: 700; font-size: 15px; }
 .chips .ur { font-size: 20px; line-height: 1.2; color: var(--accent); }
 
-/* ---------- Deep card ---------- */
-.deep-card {
-  --accent: #A9C6FF; --leaf: #6ADBDD; --gold: #FFD083;
-  position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 80px); align-items: center;
-  padding: clamp(36px, 5vw, 76px) clamp(24px, 6vw, 96px); border-radius: var(--r-card); color: #FAFAFA; background: var(--deep);
-}
-.deep-card .tulip { left: auto; right: 0; width: 110px; height: 275px; transform: scaleX(-1); }
-.deep-copy, .deep-phone { position: relative; }
-.deep-card .sub { color: #C4C4C4; }
-.deep-card .chips li { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .16); font-size: 17px; }
-.deep-phone { width: clamp(230px, 23vw, 310px); justify-self: center; }
+.flowers { position: relative; width: fit-content; margin-inline: auto; padding-inline: min(clamp(56px, 6vw, 100px), (100vw - 2 * var(--gutter) - 240px) / 2); }
+.flowers .tulip { width: clamp(60px, 6.4vw, 100px); height: clamp(150px, 16vw, 250px); }
 
 /* ---------- Everything in the app ---------- */
 .adv-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 56px); }
@@ -197,10 +200,8 @@ section { padding-block: clamp(48px, 7vw, 100px); }
   .nav { display: none; }
   .pill-wrap { gap: 10px; }
   .navpill { flex: 1; }
-  .nav-dl { margin-left: auto; }
-  .missing .nav-dl { margin: 0; }
-  .theme-btn { position: static; flex: none; }
-  .hero-grid, .row-grid, .deep-card { grid-template-columns: minmax(0, 1fr); }
+  .tools { margin-left: auto; }
+  .hero-grid, .row-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-phones { height: min(128vw, 640px); }
   .ph-main { width: min(56vw, 300px); }
   .ph-left, .ph-right { width: min(43vw, 235px); }
@@ -216,10 +217,10 @@ section { padding-block: clamp(48px, 7vw, 100px); }
   .adv-list { grid-template-columns: 1fr; }
   .adv-list article { padding: 18px 0; }
   .dl-btn { width: 100%; }
-  .deep-card .tulip { width: 72px; height: 180px; }
+  .navpill .git { display: none; }
   .final .tulip { bottom: auto; top: 0; }
 }
-@media (max-width: 380px) { .navpill .brand img { display: none; } }
+@media (max-width: 380px) { .navpill .brand-text { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

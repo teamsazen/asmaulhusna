@@ -51,6 +51,9 @@ adb exec-out screencap -p | magick png:- -chop 0x98 +repage -strip PNG24:device/
 | 7 | favourites | Four saved Names, light |
 | 8 | dark | Home, dark |
 
+The `-light` and `-dark` captures are the same screens in the other theme, for the
+website only (`website/scripts/phones.sh`).
+
 For the shared picture, the debug app writes
 `cache/share/99-names-19-al-alim.png` when sharing Al-Alim. Keep the shared
 picture at full resolution without a status bar. The preparation script

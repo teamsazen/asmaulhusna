@@ -1,9 +1,10 @@
-// The website: static files on Cloudflare Workers, on its own address (Cloudflare makes the
+// The website: static files, and the GitHub star count (worker.js), on Cloudflare Workers, on its own address (Cloudflare makes the
 // DNS record). 99.teamsazen.com is a separate Pages project that only redirects: old-domain/.
 {
   "name": "asmaulhusna",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "routes": [{ "pattern": "asmaulhusna.teamsazen.com", "custom_domain": true }],
-  "assets": { "directory": "./dist", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
+  "main": "worker.js",
+  "assets": { "directory": "./dist", "run_worker_first": ["/api/*"], "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
 }
