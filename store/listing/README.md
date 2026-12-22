@@ -21,8 +21,8 @@ cp out/feature-graphic.png ../playstore/feature_graphic.png
 ./readme-images.sh
 ```
 
-The last step builds the README icon from `store/app_icon.png` and creates
-the rounded banner and a seamless four-column grid from the Play Store uploads.
+The last step builds the README icon from `store/app_icon.png`, rounds the
+README banner and joins the Play screenshots into a seamless four-column grid.
 
 The eight uploads are 1620 × 2880 RGB PNGs, in order. Use `index.html#s3` to
 inspect a panel. `./prepare.sh --photos` also builds the older photo frames
@@ -58,9 +58,14 @@ fits it inside the phone frame for panel 6.
 
 ## Feature graphic
 
-Open `index.html#fg` to inspect the 1024 × 500 banner. The arch uses three
-crops from `device/pixel/hero.png`. Check the Arabic, English and Urdu when
-replacing that capture. Use `./render.sh --banner` to rebuild just the banner.
+Open `index.html#fg` for the 1024 × 500 Play graphic or `index.html#readme`
+for the 2048 × 1000 README banner. Both use the app's Arabic and Urdu fonts.
+The README highlights “No Ads & Free”. The Play graphic focuses on memorization
+in line with [Google Play's guidance on promotional text](https://support.google.com/googleplay/android-developer/answer/9866151).
+
+To refresh both banners without rendering the eight screenshots, run
+`./render.sh --banner`, copy `out/feature-graphic.png` to
+`../playstore/feature_graphic.png`, then run `./readme-images.sh`.
 
 The 1080 × 2400 captures directly under `device/` feed the separate website
 phone frames built by [phones.sh](../../website/scripts/phones.sh).
