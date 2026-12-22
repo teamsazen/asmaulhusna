@@ -17,15 +17,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -37,11 +36,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
@@ -194,32 +194,8 @@ fun TasbeehScreen(name: DivineName) {
             Canvas(Modifier.fillMaxSize().glow(p.accent, .08f + .22f * pulse.value)) {
                 drawBeads(p, shift, count, target)
             }
-            Column(
-                Modifier.fillMaxHeight().padding(start = 28.dp).align(Alignment.CenterStart),
-                verticalArrangement = Arrangement.Center,
-            ) {
-                Swap(count) {
-                    Txt("$it", style(rs(64f), p.onHero, FontWeight.Bold, letterSpacing = (-2).sp).copy(fontFeatureSettings = "tnum"))
-                }
-                Txt(
-                    when {
-                        count == 0 && rounds == 0 -> "Swipe down\nor tap"
-                        target == 0 -> "No target"
-                        count >= target -> "Complete"
-                        else -> "of $target"
-                    },
-                    style(14.sp, p.heroMuted, FontWeight.Medium, lineHeight = 19.sp),
-                )
-                if (target != 0) {
-                    Spacer(Modifier.height(10.dp))
-                    Box(Modifier.width(72.dp).height(3.dp).clip(RoundedCornerShape(2.dp)).background(p.onHero.copy(alpha = .1f))) {
-                        Box(Modifier.fillMaxHeight().fillMaxWidth(progress.coerceIn(0f, 1f)).background(p.accent))
-                    }
-                }
-                if (rounds > 0) {
-                    Spacer(Modifier.height(10.dp))
-                    Txt("Round ${rounds + 1}", style(12.5.sp, p.accent, FontWeight.Bold, letterSpacing = .6.sp))
-                }
+            Box(Modifier.align(AbsoluteAlignment.CenterLeft).fillMaxWidth(.62f), contentAlignment = Alignment.Center) {
+                CountDial(count, target, rounds, progress)
             }
         }
 
@@ -241,6 +217,44 @@ fun TasbeehScreen(name: DivineName) {
     }
 }
 
+/** Keep the count centred in its own space, clear of the moving beads. */
+@Composable
+private fun CountDial(count: Int, target: Int, rounds: Int, progress: Float) {
+    val p = palette
+    Box(
+        Modifier.widthIn(max = 240.dp).fillMaxWidth(.76f).aspectRatio(1f),
+        contentAlignment = Alignment.Center,
+    ) {
+        Canvas(Modifier.fillMaxSize()) {
+            val stroke = Stroke(4.dp.toPx(), cap = StrokeCap.Round)
+            drawCircle(p.onHero.copy(alpha = .12f), style = stroke)
+            if (target > 0 && progress > 0f) {
+                drawArc(p.teal, -90f, 360f * progress.coerceIn(0f, 1f), useCenter = false, style = stroke)
+            }
+        }
+        Column(Modifier.fillMaxWidth(.8f), horizontalAlignment = Alignment.CenterHorizontally) {
+            Swap(count) {
+                FitTxt(
+                    "$it",
+                    style(rs(56f), p.onHero, FontWeight.Bold, letterSpacing = (-1.5).sp, align = TextAlign.Center)
+                        .copy(fontFeatureSettings = "tnum"),
+                    Modifier.fillMaxWidth(),
+                )
+            }
+            val label = when {
+                count == 0 && rounds == 0 -> "Swipe down\nor tap"
+                target == 0 -> "No target"
+                count >= target -> "Complete"
+                else -> "of $target"
+            }
+            Txt(label, style(14.sp, p.heroMuted, FontWeight.Medium, lineHeight = 18.sp, align = TextAlign.Center))
+            if (rounds > 0) {
+                FitTxt("Round ${rounds + 1}", style(12.5.sp, p.accent, FontWeight.Bold, letterSpacing = .6.sp))
+            }
+        }
+    }
+}
+
 /**
  * The string hangs in a gentle bow on the right; beads still to count sit touching above
  * the gap, counted ones below it. [shift] moves the next bead across the gap while both
@@ -250,7 +264,7 @@ private fun DrawScope.drawBeads(p: Palette, shift: Float, count: Int, target: In
     val d = BEAD.toPx()
     val r = d / 2
     val h = size.height
-    val cx = size.width * .66f
+    val cx = size.width * .76f
     val bow = 26.dp.toPx()
     fun x(y: Float) = cx - bow * sin(PI * (y / h)).toFloat()
     val fade = 64.dp.toPx()

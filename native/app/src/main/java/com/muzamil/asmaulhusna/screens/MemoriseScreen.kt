@@ -44,6 +44,7 @@ import com.muzamil.asmaulhusna.ui.AppIcon
 import com.muzamil.asmaulhusna.ui.AppMotion
 import com.muzamil.asmaulhusna.ui.Card
 import com.muzamil.asmaulhusna.ui.CircleButton
+import com.muzamil.asmaulhusna.ui.CornerTulips
 import com.muzamil.asmaulhusna.ui.FitTxt
 import com.muzamil.asmaulhusna.ui.Glyph
 import com.muzamil.asmaulhusna.ui.NumberRing
@@ -147,20 +148,22 @@ private fun FlashCard(number: Int, turned: Boolean, onTap: () -> Unit) {
     val back = angle > 90f
     Card(
         Modifier.fillMaxWidth().fillMaxHeight().graphicsLayer {
-            rotationY = angle
+            rotationY = if (back) angle - 180f else angle
             cameraDistance = 14 * density
         },
         color = p.surface,
         onClick = onTap,
     ) {
+        CornerTulips()
         Column(
-            Modifier.fillMaxSize().graphicsLayer { rotationY = if (back) 180f else 0f }.padding(20.dp),
+            Modifier.fillMaxSize().padding(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 NumberRing(n.number, 32.dp, p.teal)
-                Spacer(Modifier.weight(1f))
-                if (n.number in Settings.learned) Txt("LEARNED", style(11.sp, p.accent, FontWeight.Bold, letterSpacing = 1.2.sp))
+                if (n.number in Settings.learned) {
+                    Txt("LEARNED", style(11.sp, p.accent, FontWeight.Bold, letterSpacing = 1.2.sp), Modifier.align(Alignment.CenterEnd))
+                }
             }
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 if (!back) {
@@ -180,7 +183,7 @@ private fun FlashCard(number: Int, turned: Boolean, onTap: () -> Unit) {
                     }
                 }
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.padding(horizontal = 24.dp), verticalAlignment = Alignment.CenterVertically) {
                 AppIcon(Glyph.Reset, p.faint, 15.dp)
                 Spacer(Modifier.width(6.dp))
                 Txt(if (back) "Tap to see the Arabic" else "Tap to see its meaning", style(13.sp, p.faint, FontWeight.Medium))

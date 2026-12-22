@@ -4,23 +4,24 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
-import android.graphics.RadialGradient
 import android.graphics.Rect
-import android.graphics.Shader
 import android.graphics.Typeface
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.core.content.res.ResourcesCompat
-import androidx.core.graphics.ColorUtils
 import com.muzamil.asmaulhusna.data.DivineName
 import com.muzamil.asmaulhusna.ui.Palette
+import com.muzamil.asmaulhusna.ui.drawTulip
 
-/**
- * A Name as a picture to share (WhatsApp, Instagram…): 1080 × 1350 (4:5), in the
- * colours of the app's hero for the given [Palette]. The Arabic sits in a
- * double ring, with the transliteration, English and Urdu meanings below and the
- * website at the foot. Drawn with android.graphics so it needs no screen.
- */
+/** A 4:5 picture rendered off screen for the Android share sheet. */
 object NameImage {
     const val WIDTH = 1080
     const val HEIGHT = 1350
@@ -31,37 +32,33 @@ object NameImage {
         val fonts = Fonts(context)
         val w = WIDTH.toFloat()
 
-        // Background: the hero colour, brighter toward the Arabic.
-        c.drawRect(0f, 0f, w, HEIGHT.toFloat(), Paint().apply {
-            shader = RadialGradient(
-                w / 2, 560f, 1050f,
-                intArrayOf(shade(p.hero, .06f), p.hero.toArgb(), shade(p.hero, -.03f)),
-                floatArrayOf(0f, .62f, 1f), Shader.TileMode.CLAMP,
-            )
-        })
+        c.drawColor(p.background.toArgb())
+        CanvasDrawScope().draw(
+            Density(1f), LayoutDirection.Ltr, androidx.compose.ui.graphics.Canvas(c), Size(w, HEIGHT.toFloat()),
+        ) {
+            // Use the same flowers as the daily reading, framing the Arabic.
+            for (right in listOf(false, true)) {
+                translate(if (right) w else 0f, 205f) {
+                    scale(if (right) -3.6f else 3.6f, 3.6f, pivot = Offset.Zero) { drawTulip(p) }
+                }
+            }
+            val centre = Offset(w / 2, 724f)
+            val rule = p.teal.copy(alpha = .65f)
+            drawLine(rule, centre - Offset(128f, 0f), centre - Offset(28f, 0f), 2f)
+            drawLine(rule, centre + Offset(28f, 0f), centre + Offset(128f, 0f), 2f)
+            rotate(45f, centre) { drawRect(p.gold, centre - Offset(10f, 10f), Size(20f, 20f)) }
+        }
 
-        c.drawText("99 Names", 72f, 114f, text(fonts.bold, 40f, p.onHero, Paint.Align.LEFT))
-        c.drawText("Asmaul Husna", 72f, 156f, text(fonts.regular, 29f, p.heroMuted, Paint.Align.LEFT))
-        c.drawText("${name.number} of 99", w - 72f, 136f, text(fonts.semibold, 32f, p.heroMuted, Paint.Align.RIGHT))
+        c.drawText("99 Names", 72f, 114f, text(fonts.bold, 40f, p.title, Paint.Align.LEFT))
+        c.drawText("Asma'ul Husna", 72f, 156f, text(fonts.regular, 30f, p.teal, Paint.Align.LEFT))
+        c.drawText("${name.number} of 99", w - 72f, 136f, text(fonts.semibold, 32f, p.muted, Paint.Align.RIGHT))
 
-        // The Arabic, glowing inside a fine double ring.
-        val cy = 590f
-        c.drawCircle(w / 2, cy, 360f, Paint().apply {
-            shader = RadialGradient(w / 2, cy, 360f, intArrayOf(p.accent.copy(alpha = .22f).toArgb(), 0), null, Shader.TileMode.CLAMP)
-        })
-        c.drawCircle(w / 2, cy, 300f, ring(p.teal, .5f, 3f))
-        c.drawCircle(w / 2, cy, 284f, ring(p.teal, .18f, 1.5f))
-        val arabic = fit(text(fonts.arabic, 210f, p.accent), name.arabic, 470f)
-        drawCentred(c, name.arabic, w / 2, cy, arabic)
-
-        // Transliteration, English and Urdu.
-        c.drawText(name.transliteration, w / 2, 1008f, fit(text(fonts.bold, 78f, p.onHero), name.transliteration, w - 160f))
-        c.drawText(name.english, w / 2, 1072f, fit(text(fonts.regular, 40f, p.heroMuted), name.english, w - 160f))
-        drawCentred(c, name.urdu, w / 2, 1158f, fit(text(fonts.urdu, 60f, p.onHero), name.urdu, w - 200f))
-
-        // Foot: a short gold rule and the website.
-        c.drawRect(w / 2 - 28f, 1232f, w / 2 + 28f, 1235f, Paint().apply { color = p.gold.copy(alpha = .7f).toArgb() })
-        c.drawText("99.teamsazen.com", w / 2, 1286f, text(fonts.semibold, 30f, p.heroMuted))
+        val arabic = fit(text(fonts.arabic, 232f, p.accent), name.arabic, w - 400f)
+        drawCentred(c, name.arabic, w / 2, 478f, arabic)
+        c.drawText(name.transliteration, w / 2, 878f, fit(text(fonts.bold, 80f, p.title), name.transliteration, w - 160f))
+        c.drawText(name.english, w / 2, 963f, fit(text(fonts.regular, 48f, p.muted), name.english, w - 160f))
+        drawCentred(c, name.urdu, w / 2, 1092f, fit(text(fonts.urdu, 76f, p.title), name.urdu, w - 200f))
+        c.drawText("99.teamsazen.com", w / 2, 1270f, text(fonts.semibold, 32f, p.teal))
         return bitmap
     }
 
@@ -92,18 +89,5 @@ object NameImage {
     private fun drawCentred(c: Canvas, s: String, x: Float, y: Float, paint: Paint) {
         val b = Rect().also { paint.getTextBounds(s, 0, s.length, it) }
         c.drawText(s, x, y - b.exactCenterY(), paint)
-    }
-
-    private fun ring(color: Color, alpha: Float, width: Float) = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-        strokeWidth = width
-        this.color = color.copy(alpha = alpha).toArgb()
-    }
-
-    private fun shade(c: Color, dl: Float): Int {
-        val hsl = FloatArray(3)
-        ColorUtils.colorToHSL(c.toArgb(), hsl)
-        hsl[2] = (hsl[2] + dl).coerceIn(0f, 1f)
-        return ColorUtils.HSLToColor(hsl)
     }
 }
