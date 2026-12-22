@@ -1,4 +1,4 @@
-// The theme switch, the menu's current section, GitHub stars, the hero phones trading places and sections fading in.
+// The theme switch, the menu's current section, the hero phones trading places and sections fading in.
 // Without JS (or with Reduce Motion) everything is simply visible.
 (() => {
   const root = document.documentElement;
@@ -37,15 +37,6 @@
     }), { rootMargin: '-45% 0px -55% 0px' });
     links.forEach((a) => { const s = document.querySelector(`main ${a.hash}`); if (s) spy.observe(s); });
   }
-
-  // Stars of the app's repository, from our own address (worker.js); without them just the icon.
-  const stars = document.querySelector('[data-stars]');
-  fetch('/api/stars').then((r) => (r.ok ? r.json() : null)).then((d) => {
-    if (!d || !Number.isInteger(d.stars)) return;
-    stars.querySelector('b').textContent = d.stars > 999 ? `${(d.stars / 1000).toFixed(1)}k` : d.stars;
-    stars.classList.add('on');
-    stars.parentElement.setAttribute('aria-label', `Source code on GitHub, ${d.stars} stars`);
-  }).catch(() => {});
 
   // Hero phones: tap one at the back and it trades places with the one in front.
   const phones = [...document.querySelectorAll('.hero-phones .phone')];

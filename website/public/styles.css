@@ -57,12 +57,9 @@ a:hover { color: var(--accent-edge); }
 .nav a { padding: 9px 13px; border-radius: 999px; color: var(--muted); font-weight: 600; font-size: 14.5px; line-height: 1.3; text-decoration: none; transition: color .3s ease, background-color .3s ease; }
 .nav a:hover, .nav a[aria-current] { color: var(--ink); background: var(--hover); }
 .tools { display: flex; align-items: center; gap: 2px; }
-.tool { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 44px; height: 44px; padding: 0 11px; border: 0; border-radius: 999px; background: none; color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1; text-decoration: none; cursor: pointer; transition: background-color .3s ease; }
+.tool { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 11px; border: 0; border-radius: 999px; background: none; color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1; text-decoration: none; cursor: pointer; transition: background-color .3s ease; }
 .tool:hover { color: var(--ink); background: var(--hover); }
 .tool svg { width: 21px; height: 21px; flex: none; fill: currentColor; }
-.stars { display: inline-flex; align-items: center; gap: 4px; }
-.stars svg { width: 15px; height: 15px; fill: var(--gold); }
-.stars:not(.on) { display: none; }
 .nav-dl {
   display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px 0 16px; border-radius: 999px; background: var(--accent); color: var(--on-accent);
   font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap; transition: background-color .2s ease, transform .35s var(--ease);
