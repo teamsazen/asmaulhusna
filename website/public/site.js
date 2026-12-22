@@ -1,5 +1,5 @@
 // The theme switch, the menu's current section, the hero phones trading places and sections fading in.
-// Without JS (or with Reduce Motion) everything is simply visible.
+// Without JS (or with Reduce Motion) everything is simply visible; the theme fade and the slow strip stay.
 (() => {
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,7 +19,7 @@
   toggle.addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('theme', next); } catch (e) {}
-    if (reduce || !document.startViewTransition) apply(next);
+    if (!document.startViewTransition) apply(next);
     else document.startViewTransition(() => apply(next));
   });
 
