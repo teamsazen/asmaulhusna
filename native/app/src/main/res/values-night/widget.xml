@@ -5,4 +5,25 @@
     <color name="widget_accent">#A9C6FF</color>
     <color name="widget_text">#FFFAF0</color>
     <color name="widget_muted">#D3E4FF</color>
+    <!-- With the other app icons (LauncherIcon.kt). -->
+    <color name="widget_background_green">#10261A</color>
+    <color name="widget_glow_green">#234231</color>
+    <color name="widget_accent_green">#A3E6BF</color>
+    <color name="widget_text_green">#FFFAF0</color>
+    <color name="widget_muted_green">#D6E8DD</color>
+    <color name="widget_background_pink">#331620</color>
+    <color name="widget_glow_pink">#562B39</color>
+    <color name="widget_accent_pink">#FFA9C6</color>
+    <color name="widget_text_pink">#FFFAF0</color>
+    <color name="widget_muted_pink">#F7DAE2</color>
+    <color name="widget_background_purple">#251939</color>
+    <color name="widget_glow_purple">#422F5F</color>
+    <color name="widget_accent_purple">#CDB8FF</color>
+    <color name="widget_text_purple">#FFFAF0</color>
+    <color name="widget_muted_purple">#E7DDFB</color>
+    <color name="widget_background_gold">#2A1E0E</color>
+    <color name="widget_glow_gold">#49371F</color>
+    <color name="widget_accent_gold">#E9C58F</color>
+    <color name="widget_text_gold">#FFFAF0</color>
+    <color name="widget_muted_gold">#EDE1D3</color>
 </resources>

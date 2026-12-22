@@ -9,8 +9,9 @@ plugins {
 }
 
 // Firebase config is not in the public repo; without it the app builds with
-// analytics off.
-if (file("google-services.json").exists()) apply(plugin = "com.google.gms.google-services")
+// analytics off. A test build beside the Play Store version (-PidSuffix) goes without it too.
+val idSuffix = providers.gradleProperty("idSuffix").orNull
+if (file("google-services.json").exists() && idSuffix == null) apply(plugin = "com.google.gms.google-services")
 
 // Upload key for Play Store builds: native/key.properties (not committed). Without
 // it, release builds fall back to the debug key.
@@ -30,8 +31,8 @@ android {
         minSdk = 24
         targetSdk = 36
         // Above the Flutter app's 1.0.0+2, so it updates in place.
-        versionCode = 6
-        versionName = "2.1.1"
+        versionCode = 7
+        versionName = "2.2.0"
         // Analytics stays off in debug builds.
         manifestPlaceholders["analyticsEnabled"] = "false"
     }
@@ -48,6 +49,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            // -PidSuffix=.test installs beside the Play Store version, which keeps its data.
+            applicationIdSuffix = idSuffix
+        }
         release {
             signingConfig = signingConfigs.findByName("release")
                 ?: signingConfigs.getByName("debug")

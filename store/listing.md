@@ -1,6 +1,6 @@
-# Play Store listing: Asma'ul Husna: 99 Names 2.1.1
+# Play Store listing: Asma'ul Husna: 99 Names 2.2.0
 
-Package `com.muzamil.asmaulhusna` · versionCode 6 · versionName 2.1.1 (the native Kotlin app
+Package `com.muzamil.asmaulhusna` · versionCode 7 · versionName 2.2.0 (the native Kotlin app
 in `native/`, signed with the same upload key as 1.0.0).
 
 ## Privacy policy URL
@@ -62,7 +62,7 @@ MADE FOR YOU
 • Choose what each card shows: transliteration, English meaning, Urdu meaning
 • Make the Arabic larger or smaller to suit your eyes
 • Larger system text uses a clear single-column layout
-• Choose your favourite app icon
+• Choose your app icon: blue, green, pink, purple, light or gold, and the app takes its colour
 
 LIGHT, PRIVATE AND OFFLINE
 • A lightweight download
@@ -74,6 +74,16 @@ Whether you are memorising the 99 Names, teaching them to your children or simpl
 ```
 
 ## Release notes, en-US (max 500)
+
+2.2.0:
+
+```
+New colours for your app.
+• New app icons in green, pink and purple
+• The whole app takes the colour of the icon you choose, in light and dark
+• The tasbeeh beads and the home screen widget match too
+Your favourites and settings stay with you.
+```
 
 2.1.1:
 

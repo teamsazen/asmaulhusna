@@ -20,12 +20,16 @@ root with ImageMagick installed. It generates the following assets.
 
 ## Alternative launchers
 
-Settings offers Default, Light, Emerald and Gold by name. The default alias is
-still `.MainActivity` and the internal enum value remains `Dark` so existing
-shortcuts and analytics identifiers stay stable. The other aliases still use
-`app-icon-light.svg`, `app-icon-emerald.svg` and `app-icon-gold.svg` with the
-Urdu wordmark. Export all four with `python3 native/tool/export_icons.py`
-using ImageMagick, Google Chrome and cwebp.
+Settings offers Blue, Green, Pink, Purple, Light and Gold. The icon also sets
+the app's colours (`Accent` in `ui/Theme.kt`), its widget and its reminder.
+Green, Pink and Purple are the porcelain tile with its cobalt recoloured by
+`native/tool/export_icons.py` (`TINTS`), so they have no masters of their own.
+Light and Gold use `app-icon-light.svg` and `app-icon-gold.svg` with the Urdu
+wordmark. The default alias is still `.MainActivity` with the enum value `Dark`,
+and Green keeps the alias `.IconEmerald` of the icon it replaced
+(`app-icon-emerald.svg`), so existing shortcuts and analytics stay stable. Never
+remove an alias. Export all with `python3 native/tool/export_icons.py`
+using ImageMagick, numpy, Pillow, Google Chrome and cwebp.
 
 The previous dark `app-icon.svg` remains the source for the website. The
 stacked اسماء الحسنیٰ in `wordmark.svg` and the white and bronze versions

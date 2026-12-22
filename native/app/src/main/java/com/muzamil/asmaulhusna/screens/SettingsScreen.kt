@@ -2,6 +2,7 @@ package com.muzamil.asmaulhusna.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
@@ -35,10 +37,15 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -49,6 +56,7 @@ import com.muzamil.asmaulhusna.Daily
 import com.muzamil.asmaulhusna.LauncherIcon
 import com.muzamil.asmaulhusna.AppActivity
 import com.muzamil.asmaulhusna.LocalNavigator
+import com.muzamil.asmaulhusna.LocalIconReveal
 import com.muzamil.asmaulhusna.LocalThemeReveal
 import com.muzamil.asmaulhusna.R
 import com.muzamil.asmaulhusna.Route
@@ -72,12 +80,13 @@ import com.muzamil.asmaulhusna.ui.SegmentedControl
 import com.muzamil.asmaulhusna.ui.Txt
 import com.muzamil.asmaulhusna.ui.arabicStyle
 import com.muzamil.asmaulhusna.ui.palette
+import com.muzamil.asmaulhusna.ui.pressable
 import com.muzamil.asmaulhusna.ui.r
 import com.muzamil.asmaulhusna.ui.rowButton
 import com.muzamil.asmaulhusna.ui.style
 import com.muzamil.asmaulhusna.ui.urduStyle
 
-const val APP_VERSION = "2.1.0"
+const val APP_VERSION = "2.2.0"
 
 private data class OtherApp(val name: String, val tagline: String, val icon: Int, val packageName: String)
 
@@ -189,13 +198,14 @@ fun SettingsScreen() {
     }
 }
 
-/** Appearance: the theme (System, Light, Dark) and the launcher icon (Default, Light, Emerald, Gold) in one card. */
+/** Appearance: the theme (System, Light, Dark) and the launcher icon, which also sets the app's colours, in one card. */
 @Composable
 private fun AppearanceSection() {
     val p = palette
     val context = LocalContext.current
     val switchTheme = LocalThemeReveal.current
-    var current by remember { mutableStateOf(LauncherIcon.chosen(context)) }
+    val switchIcon = LocalIconReveal.current
+    val current = remember(LauncherIcon.pending) { LauncherIcon.chosen(context) }
     SectionLabel("Appearance")
     Card(Modifier.fillMaxWidth()) {
         Column {
@@ -217,28 +227,46 @@ private fun AppearanceSection() {
             }
             Box(Modifier.padding(start = 16.dp).fillMaxWidth().height(.5.dp).background(p.border))
             Column(Modifier.padding(start = 6.dp, end = 6.dp, top = 14.dp, bottom = 14.dp)) {
-                Txt("App icon", style(15.5.sp, p.title, FontWeight.SemiBold), Modifier.padding(start = 10.dp, bottom = 8.dp))
-                SegmentedControl(
-                    LauncherIcon.entries, current, { icon ->
-                        LauncherIcon.pending = icon
-                        current = icon
-                        Toast.show("${icon.label} icon: it changes when you leave the app")
-                    },
-                    background = p.background, thumb = p.accentDeep,
-                ) { icon, selected ->
-                    FitTxt(
-                        icon.label,
-                        style(13.5.sp, if (selected) p.accent else p.muted, if (selected) FontWeight.Bold else FontWeight.Medium),
-                    )
+                Txt("App icon & colour", style(15.5.sp, p.title, FontWeight.SemiBold), Modifier.padding(start = 10.dp, bottom = 8.dp))
+                Row(Modifier.fillMaxWidth()) {
+                    LauncherIcon.entries.forEach { icon ->
+                        IconChoice(icon, icon == current, Modifier.weight(1f)) {
+                            if (icon != current) {
+                                switchIcon(icon)
+                                Toast.show("${icon.label}: the icon changes when you leave the app")
+                            }
+                        }
+                    }
                 }
                 Spacer(Modifier.height(10.dp))
                 Txt(
-                    "The new icon appears when you leave the app. If 99 Names was on your home screen, you may need to add it there again.",
+                    "The app takes the colour of its icon. The new icon appears when you leave the app. If 99 Names was on your home screen, you may need to add it there again.",
                     style(12.5.sp, p.muted, lineHeight = 18.sp, align = androidx.compose.ui.text.style.TextAlign.Center),
                     Modifier.fillMaxWidth().padding(horizontal = 8.dp),
                 )
             }
         }
+    }
+}
+
+/** One launcher icon as a picture with its name; the chosen one has a ring. */
+@Composable
+private fun IconChoice(icon: LauncherIcon, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val p = palette
+    Column(
+        modifier.pressable(onClick).semantics { this.selected = selected; role = Role.RadioButton }.padding(vertical = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            Modifier.size(50.dp).border(2.dp, if (selected) p.accent else Color.Transparent, RoundedCornerShape(16.dp))
+                .padding(4.dp).clip(RoundedCornerShape(12.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            // The launcher shows the middle 72 of the layers' 108 dp.
+            for (layer in listOf(icon.background, icon.foreground)) Image(painterResource(layer), null, Modifier.requiredSize(63.dp))
+        }
+        Spacer(Modifier.height(5.dp))
+        FitTxt(icon.label, style(12.5.sp, if (selected) p.accent else p.muted, if (selected) FontWeight.Bold else FontWeight.Medium), min = 10.sp)
     }
 }
 

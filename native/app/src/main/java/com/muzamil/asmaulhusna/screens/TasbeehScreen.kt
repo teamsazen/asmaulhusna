@@ -229,7 +229,7 @@ private fun CountDial(count: Int, target: Int, rounds: Int, progress: Float) {
             val stroke = Stroke(4.dp.toPx(), cap = StrokeCap.Round)
             drawCircle(p.onHero.copy(alpha = .12f), style = stroke)
             if (target > 0 && progress > 0f) {
-                drawArc(p.teal, -90f, 360f * progress.coerceIn(0f, 1f), useCenter = false, style = stroke)
+                drawArc(p.bead, -90f, 360f * progress.coerceIn(0f, 1f), useCenter = false, style = stroke)
             }
         }
         Column(Modifier.fillMaxWidth(.8f), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -298,7 +298,7 @@ private fun edgeAlpha(y: Float, h: Float, fade: Float) = min(y / fade, (h - y) /
 private fun DrawScope.bead(p: Palette, c: Offset, r: Float, marker: Boolean, alpha: Float, lifted: Float = 0f) {
     if (alpha <= 0f) return
     val size = r * (if (marker) 1.1f else .96f) * (1 + .05f * lifted)
-    val base = if (marker) p.gold else p.teal
+    val base = if (marker) p.gold else p.bead
     val light = lerp(base, Color.White, if (p.dark) .5f else .42f)
     val dark = lerp(base, Color.Black, if (p.dark) .5f else .38f)
     drawCircle(p.shadow.copy(alpha = (if (p.dark) .55f else .35f) * alpha), size * (1 + .06f * lifted), c + Offset(size * (.12f + .1f * lifted), size * (.22f + .16f * lifted)))

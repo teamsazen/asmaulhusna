@@ -128,8 +128,8 @@ fun Modifier.hero(key: String): Modifier {
 // ---------- Theme reveal ----------
 
 /**
- * Animates a light/dark switch: a snapshot of the old theme sits on top while a circle
- * of the new theme grows out from where the user last tapped.
+ * Animates a change of theme or accent: a snapshot of the old colours sits on top while a circle
+ * of the new ones grows out from where the user last tapped.
  */
 class ThemeReveal {
     var snapshot by mutableStateOf<ImageBitmap?>(null)
@@ -138,6 +138,7 @@ class ThemeReveal {
 }
 
 val LocalThemeReveal = compositionLocalOf<(ThemeMode) -> Unit> { { Settings.setThemeMode(it) } }
+val LocalIconReveal = compositionLocalOf<(LauncherIcon) -> Unit> { { LauncherIcon.pending = it } }
 
 // ---------- Toast ----------
 
@@ -170,7 +171,9 @@ fun AppRoot() {
         ThemeMode.Light -> false
         ThemeMode.Dark -> true
     }
-    val p = if (dark) Palette.Dark else Palette.Light
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val icon = remember(LauncherIcon.pending) { LauncherIcon.chosen(context) }
+    val p = Palette.of(icon.accent, dark)
     val nav = remember { Navigator() }
     val holder = rememberSaveableStateHolder()
     val reveal = remember { ThemeReveal() }
@@ -178,19 +181,29 @@ fun AppRoot() {
     val scope = rememberCoroutineScope()
     val reduce = com.muzamil.asmaulhusna.ui.reducedMotion()
 
-    val switchTheme: (ThemeMode) -> Unit = { mode ->
-        val next = when (mode) { ThemeMode.System -> systemDark; ThemeMode.Light -> false; ThemeMode.Dark -> true }
-        if (next == dark || reveal.snapshot != null) {
-            Settings.setThemeMode(mode)
+    /** Makes [change], which gives the app new colours when [recolours], behind the growing circle. */
+    fun change(recolours: Boolean, change: () -> Unit) {
+        if (!recolours || reveal.snapshot != null) {
+            change()
         } else {
             scope.launch {
                 reveal.snapshot = runCatching { layer.toImageBitmap() }.getOrNull()
-                Settings.setThemeMode(mode)
+                change()
                 reveal.progress.snapTo(0f)
                 reveal.progress.animateTo(1f, tween(if (reduce) 250 else 620, easing = AppMotion.easeOut))
                 reveal.snapshot = null
             }
         }
+    }
+    val switchIcon: (LauncherIcon) -> Unit = { next ->
+        change(next.accent != icon.accent) {
+            LauncherIcon.pending = next
+            NameWidget.updateAll(context)
+        }
+    }
+    val switchTheme: (ThemeMode) -> Unit = { mode ->
+        val next = when (mode) { ThemeMode.System -> systemDark; ThemeMode.Light -> false; ThemeMode.Dark -> true }
+        change(next != dark) { Settings.setThemeMode(mode) }
     }
 
     LaunchedEffect(Unit) { Analytics.screen(Route.Home) }
@@ -209,6 +222,7 @@ fun AppRoot() {
         LocalPalette provides p,
         LocalNavigator provides nav,
         LocalThemeReveal provides switchTheme,
+        LocalIconReveal provides switchIcon,
         LocalTextSelectionColors provides TextSelectionColors(p.accent, p.accent.copy(alpha = .3f)),
     ) {
         Box(
@@ -295,6 +309,9 @@ fun AppRoot() {
 private fun ToastHost(modifier: Modifier) {
     val p = palette
     val text = Toast.message
+    // Kept while the toast slides away, so it does not empty first.
+    var last by remember { mutableStateOf("") }
+    if (text != null) last = text
     LaunchedEffect(Toast.id) {
         if (text != null) { delay(2200); Toast.clear() }
     }
@@ -305,7 +322,7 @@ private fun ToastHost(modifier: Modifier) {
         exit = slideOutVertically(tween(180)) { it / 2 } + fadeOut(tween(180)),
     ) {
         Box(Modifier.background(p.title, pill()).padding(horizontal = 20.dp, vertical = 12.dp)) {
-            Txt(text ?: "", style(14.sp, p.background, androidx.compose.ui.text.font.FontWeight.Medium, AppFonts.sans))
+            Txt(text ?: last, style(14.sp, p.background, androidx.compose.ui.text.font.FontWeight.Medium, AppFonts.sans))
         }
     }
 }

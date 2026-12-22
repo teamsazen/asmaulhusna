@@ -19,7 +19,8 @@
 - **Search** in English, Urdu or Arabic, or by number
 - **Favourites**: tap the heart to keep a Name on its own shelf
 - **Make it yours**: choose which meanings to show and how large the Arabic is
-- **Light, dark or system theme**, and a choice of four app icons
+- **Light, dark or system theme**, and a choice of six app icons that also
+  set the colour of the app: blue, green, pink, purple, light or gold
 - **Fully offline**, no account, no ads, about 2 MB · Android 7.0 and up
 
 ## Trusted sources

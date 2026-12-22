@@ -6,6 +6,27 @@
     <color name="widget_accent">#102D9C</color>
     <color name="widget_text">#10204A</color>
     <color name="widget_muted">#465776</color>
+    <!-- With the other app icons (LauncherIcon.kt). -->
+    <color name="widget_background_green">#EDF4F0</color>
+    <color name="widget_glow_green">#FFFCF5</color>
+    <color name="widget_accent_green">#085C38</color>
+    <color name="widget_text_green">#0A2A1A</color>
+    <color name="widget_muted_green">#485D50</color>
+    <color name="widget_background_pink">#F9EFF1</color>
+    <color name="widget_glow_pink">#FFFCF5</color>
+    <color name="widget_accent_pink">#AF1C5F</color>
+    <color name="widget_text_pink">#3B1422</color>
+    <color name="widget_muted_pink">#6C4D56</color>
+    <color name="widget_background_purple">#F3F0FA</color>
+    <color name="widget_glow_purple">#FFFCF5</color>
+    <color name="widget_accent_purple">#6022A2</color>
+    <color name="widget_text_purple">#2A1744</color>
+    <color name="widget_muted_purple">#5B5071</color>
+    <color name="widget_background_gold">#F5F1EC</color>
+    <color name="widget_glow_gold">#FFFCF5</color>
+    <color name="widget_accent_gold">#7D5002</color>
+    <color name="widget_text_gold">#312008</color>
+    <color name="widget_muted_gold">#625444</color>
     <dimen name="widget_radius">20dp</dimen>
     <string name="widget_description">Today\'s Name, in Arabic with its meaning. Changes every day.</string>
 </resources>

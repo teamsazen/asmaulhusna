@@ -172,7 +172,7 @@ private fun NamePage(name: DivineName, heroKey: String) {
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Box(Modifier.fillMaxWidth().height(r(260f)), contentAlignment = Alignment.Center) {
-                    Box(Modifier.size(r(250f)).glow(p.teal, .10f))
+                    Box(Modifier.size(r(250f)).glow(p.bead, .10f))
                     FitTxt(name.arabic, arabicStyle(rs(60f) * Settings.arabicScale, p.accent), Modifier.hero(heroKey), min = 20.sp)
                 }
                 Reveal(120) {

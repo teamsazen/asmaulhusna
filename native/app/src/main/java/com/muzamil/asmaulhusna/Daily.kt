@@ -100,7 +100,7 @@ object Daily {
         val n = nameOfTheDay()
         val notification = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
-            .setColor(Palette.Light.accent.toArgb())
+            .setColor(Palette.of(LauncherIcon.chosen(context).accent, dark = false).accent.toArgb())
             .setContentTitle("${n.transliteration} · ${n.arabic}")
             .setContentText("${n.english} · ${n.urdu}")
             .setSubText("Name of the day · ${n.number}")
