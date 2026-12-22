@@ -66,7 +66,7 @@ await write('/', "Asma'ul Husna: 99 Names of Allah app for Android",
       publisher: { '@type': 'Organization', name: 'Sazen', url: 'https://teamsazen.com' },
     },
   ]);
-await write('/privacy/', `Privacy Policy · ${NAME}`, `Privacy policy for the ${NAME} app and website. No account and no ads. The app sends anonymous usage statistics; the website has no analytics.`, privacy);
+await write('/privacy/', `Privacy Policy · ${NAME}`, `Privacy policy for the ${NAME} app and website. No account and no ads. The app sends anonymous usage statistics; the website has no Firebase and no cookies of its own.`, privacy);
 await write('/terms/', `Terms & Conditions · ${NAME}`, `Terms for using the ${NAME} app, the website and their content.`, terms);
 await write('/404.html', `Page not found · ${NAME}`, 'This page is not here.', missing);
 

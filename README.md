@@ -38,7 +38,7 @@ does, with its screens and a link to Google Play.
 
 No account, and no name, email or other personal information is asked for. The
 app sends anonymous usage statistics to Firebase Analytics, for example which
-screens are opened; the website has no analytics. See the
+screens are opened; the website does not use Firebase. See the
 [privacy policy](https://asmaulhusna.teamsazen.com/privacy/).
 
 ## Fonts & credits
