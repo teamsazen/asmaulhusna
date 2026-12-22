@@ -2,8 +2,8 @@
 
 [Preview the eight screenshots](preview.html) · [Upload files](../playstore/) · [Alt text](../playstore/alt-text.txt)
 
-The Porcelain listing uses real Pixel 4 XL captures in a simple CSS phone
-frame. The headings and underline follow the most recent SubPal layout.
+The Porcelain listing uses Android captures in a simple CSS phone frame.
+The headings and underline follow the most recent SubPal layout.
 The first panel's honorific is an outline from Amiri Bold. The shared
 picture in panel 6 comes directly from the app.
 
@@ -22,7 +22,7 @@ cp out/feature-graphic.png ../playstore/feature_graphic.png
 ```
 
 The last step builds the README icon from `store/app_icon.png` and creates
-the rounded banner and two rows of four screenshots from the Play Store uploads.
+the rounded banner and a seamless four-column grid from the Play Store uploads.
 
 The eight uploads are 1620 × 2880 RGB PNGs, in order. Use `index.html#s3` to
 inspect a panel. `./prepare.sh --photos` also builds the older photo frames
@@ -31,8 +31,10 @@ with OpenCV. They are independent of the current listing.
 ## Refresh the captures
 
 The originals in `device/pixel/` use 1440 × 3040 at 560 dpi. Crop off the
-98-pixel status bar. The preparation script adds a clean bar on the matching
-background. For example, with Ar-Rahman open in light mode, run
+status bar before running the preparation script. It measured 98 px on the
+Pixel 4 XL and 172 px on the Android 36 emulator used for panels 3 and 4.
+The script adds a clean bar on the matching background. For example, with
+Ar-Rahman open in light mode on the Pixel, run
 
 ```sh
 adb exec-out screencap -p | magick png:- -chop 0x98 +repage -strip PNG24:device/pixel/hero.png
@@ -51,7 +53,8 @@ adb exec-out screencap -p | magick png:- -chop 0x98 +repage -strip PNG24:device/
 
 For the shared picture, the debug app writes
 `cache/share/99-names-19-al-alim.png` when sharing Al-Alim. Keep the shared
-picture at full resolution without a status bar.
+picture at full resolution without a status bar. The preparation script
+fits it inside the phone frame for panel 6.
 
 ## Feature graphic
 

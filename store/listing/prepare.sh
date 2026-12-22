@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rebuild the phone screens from the checked-in Pixel 4 XL captures.
+# Rebuild the phone screens from the checked-in Android captures.
 set -eu
 cd "$(dirname "$0")"
 mkdir -p ready composed
@@ -12,6 +12,12 @@ for name in hero meanings share flash tasbeeh daily dark search favourites; do
   magick ready/bar.png -crop 1080x120+0+0 +repage -resize 1440x160! \
     "$src" -append "ready/$name.png"
 done
+
+# Centre the 4:5 picture in the visible part of the phone, below the status bar.
+magick ready/flash.png -crop 1440x160+0+0 +repage \
+  \( device/pixel/picture.png -resize 1440x1800 -background '%[pixel:p{0,0}]' \
+     -extent 1440x2942+0-276 \) \
+  -append ready/picture.png
 
 # The latest listing uses CSS frames. Keep the photo mockups available for older layouts.
 [ "${1:-}" = "--photos" ] || exit 0
