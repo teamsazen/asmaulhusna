@@ -1,0 +1,16 @@
+<main id="main" class="wrap learn" data-memorise>
+  <div class="learn-head">
+    <a class="circle" href="{{HOME}}" aria-label="All the Names"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a>
+    <div><h1>Memorise</h1><p><span data-learned-n>0</span> of {{COUNT}} learned</p></div>
+    <button type="button" class="circle" data-restart aria-label="Start again"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg></button>
+  </div>
+  <div class="track"><i data-learned-bar></i></div>
+  <button type="button" class="flash" id="flash">
+    <svg class="tulip tl" aria-hidden="true"><use href="#tulip"/></svg><svg class="tulip br" aria-hidden="true"><use href="#tulip"/></svg>
+    <span class="ring" data-f="n">1</span>
+    <span class="face" data-f="face"><span class="ar" lang="ar" dir="rtl">{{FIRST_AR}}</span></span>
+    <span class="hint"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg><span data-f="hint">Tap to see its meaning</span></span>
+  </button>
+  <div class="done" id="done" hidden><h2>MashaAllah, all {{COUNT}} learned</h2><p>Keep them fresh: go through all the Names again, or start over.</p><button type="button" class="pill fill" data-review>Review all {{COUNT}}</button></div>
+  <div class="learn-actions"><button type="button" class="pill" data-know="0">Still learning</button><button type="button" class="pill fill" data-know="1">I know it</button></div>
+</main>

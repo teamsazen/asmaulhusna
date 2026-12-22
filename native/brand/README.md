@@ -1,4 +1,4 @@
-# 99 Names artwork
+# Asma'ul Husna: 99 Names artwork
 
 ## Porcelain
 
@@ -31,3 +31,6 @@ The previous dark `app-icon.svg` remains the source for the website. The
 stacked اسماء الحسنیٰ in `wordmark.svg` and the white and bronze versions
 derive from Jameel Noori Nastaleeq. Preserve the proportions and diacritics.
 The project's branding policy and third-party font terms apply.
+
+`nabi-porcelain.png` is the green tile for Asma'un Nabi (the website's green pages): the
+Porcelain artwork recoloured, with محمد in [Amiri Bold](https://fonts.google.com/specimen/Amiri) (SIL OFL 1.1).

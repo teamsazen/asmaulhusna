@@ -2,14 +2,14 @@
 
 Run after changing any text in the app (native/) or the website's Arabic or Urdu:
     pip install fonttools uharfbuzz brotli
-    python3 native/tool/subset_fonts.py
+    python3 native/tool/subset_fonts.py          (add --web to redo only the website's fonts)
 
 Full source fonts are not committed; download them into native/tool/fonts_src/
 (see native/tool/fonts_src/README.md). Writes:
 - native/app/src/main/res/font/: google_sans_*.ttf, harmattan.ttf, nastaleeq.ttf
-- website/public/fonts/: harmattan.woff2, nastaleeq.ttf
-(the website's google-sans.woff2 is a full copy and is left alone)
+- website/public/fonts/: google-sans.woff2, harmattan.woff2, honorific.woff2, nastaleeq.ttf
 """
+import json
 import pathlib
 import re
 import sys
@@ -29,7 +29,8 @@ kotlin = "".join(
     for p in (root / "native" / "app" / "src" / "main" / "java").rglob("*.kt")
 )
 literals = [m.replace('\\"', '"') for m in re.findall(r'"((?:[^"\\\n]|\\.)*)"', kotlin)]
-web_text = "".join(p.read_text(encoding="utf-8") for p in (root / "website" / "src").glob("*.html"))
+web_text = "".join(p.read_text(encoding="utf-8") for p in [*(root / "website" / "src").glob("*.html"), root / "website" / "build.mjs"])
+nabi = json.loads((root / "website" / "src" / "nabi.json").read_text(encoding="utf-8"))
 
 ascii_ = "".join(chr(c) for c in range(0x20, 0x7F))
 # Every non-Arabic character in the app's text (·, —, ∞…) for Google Sans.
@@ -45,7 +46,7 @@ urdu_letters = "[ےہیکگںٹڈڑھ]"
 # Every Name's Urdu meaning counts even without those letters (غالب, سچا, وارث…).
 urdu_names = re.findall(r'DivineName\(\s*\d+,(?:\s*"[^"]*",){3}\s*"([^"]*)"', names_kt)
 urdu_app = urdu_names + [s for s in literals if re.search(urdu_letters, s) and s not in urdu_names]
-urdu_web = re.findall(r'lang="ur"[^>]*>([^<]+)<', web_text)
+urdu_web = [s for s in re.findall(r'lang="ur"[^>]*>([^<]+)<', web_text) if "{" not in s] + [n["urdu"] for n in nabi]
 
 
 def options():
@@ -123,7 +124,8 @@ def subset_shaped(path, strings, out):
 
 
 sans = src / "GoogleSans[GRAD,opsz,wght].ttf"
-for weight, style in [(400, "regular"), (600, "semibold"), (700, "bold")]:
+web_only = "--web" in sys.argv
+for weight, style in [] if web_only else [(400, "regular"), (600, "semibold"), (700, "bold")]:
     static = instancer.instantiateVariableFont(
         TTFont(str(sans)), {"wght": weight, "opsz": 18, "GRAD": 0}
     )
@@ -132,12 +134,24 @@ for weight, style in [(400, "regular"), (600, "semibold"), (700, "bold")]:
     s.subset(static)
     save(static, app_fonts / f"google_sans_{style}.ttf", sans.stat().st_size)
 
+# The website's keeps the weight axis, 400 to 700.
+web_sans = TTFont(str(sans))
+s = subset.Subsetter(options())
+s.populate(text=ascii_ + "“”‘’—–·…©←→∞ʿāīū")
+s.subset(web_sans)
+web_sans = instancer.instantiateVariableFont(web_sans, {"wght": (400, 700), "opsz": 18, "GRAD": 0})
+save(web_sans, web_fonts / "google-sans.woff2", sans.stat().st_size, "woff2")
+
 harmattan = src / "Harmattan-Regular.ttf"
-subset_chars(harmattan, arabic, app_fonts / "harmattan.ttf")
-subset_chars(harmattan, arabic, web_fonts / "harmattan.woff2", "woff2")
+if not web_only:
+    subset_chars(harmattan, arabic, app_fonts / "harmattan.ttf")
+subset_chars(harmattan, arabic + "".join(n["arabic"] for n in nabi), web_fonts / "harmattan.woff2", "woff2")
+# Only the ﷺ, which the website's Google Sans does not have.
+subset_chars(sans, "\uFDFA", web_fonts / "honorific.woff2", "woff2")
 
 nastaleeq = src / "JameelNooriNastaleeq.ttf"
-subset_shaped(nastaleeq, urdu_app, app_fonts / "nastaleeq.ttf")
+if not web_only:
+    subset_shaped(nastaleeq, urdu_app, app_fonts / "nastaleeq.ttf")
 subset_shaped(nastaleeq, urdu_app + urdu_web, web_fonts / "nastaleeq.ttf")
 
 # Every character the app draws in Urdu must be in the trimmed font.

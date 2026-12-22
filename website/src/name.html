@@ -1,92 +1,23 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<title>{{TITLE}}</title>
-<meta name="description" content="{{DESC}}">
-<link rel="canonical" href="{{URL}}">
-<!-- Google shows a favicon only at a multiple of 48 px. -->
-<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
-<link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#F6F3EC">
-<meta name="google-play-app" content="app-id=com.muzamil.asmaulhusna">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="99 Names - Asmaul Husna">
-<meta property="og:title" content="{{TITLE}}">
-<meta property="og:description" content="{{DESC}}">
-<meta property="og:url" content="{{URL}}">
-<meta property="og:image" content="https://99.teamsazen.com/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/fonts/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v={{CSSV}}">
-{{LD}}
-<!-- Theme before first paint: the visitor's choice if they made one, else the system's. -->
-<script>
-(() => {
-  const d = document.documentElement;
-  let t = null;
-  try { t = localStorage.getItem('theme'); } catch (e) {}
-  if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  d.dataset.theme = t;
-  d.classList.add('js');
-  document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#0A0E12' : '#F6F3EC';
-})();
-</script>
-</head>
-<body>
-{{SYMBOLS}}
-<a class="skip" href="#main">Skip to content</a>
-{{HEADER}}
-
-<main id="main" class="name-page">
-  <section class="name-hero">
-    <div class="wrap">
-      <a class="back" href="/#names">← All 99 Names</a>
-      <div class="name-card">
-        <div>
-          <p class="eyebrow">Name {{N}} of the 99 Names of Allah</p>
-          <h1>{{TR}}</h1>
-          <p class="name-en">{{EN}}</p>
-        </div>
-        <div class="name-art"><p class="name-ar" lang="ar" dir="rtl">{{AR}}</p></div>
-      </div>
+<main id="main" class="wrap name" data-name="{{N}}">
+  <section class="hero">
+    <svg class="tulip" aria-hidden="true"><use href="#tulip"/></svg><svg class="tulip r" aria-hidden="true"><use href="#tulip"/></svg>
+    <div class="hero-bar">
+      <a class="circle" href="{{HOME}}#n{{N}}" aria-label="All the Names"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a>
+      <p class="prog"><span>{{N}} of {{COUNT}}</span><span class="track"><i style="width:{{PCT}}%"></i></span></p>
+      <button type="button" class="circle" data-share aria-label="Share as a picture"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg></button>
+      <button type="button" class="circle" data-copy aria-label="Copy"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button>
+      <button type="button" class="circle heart" data-fav="{{N}}" aria-pressed="false" aria-label="Favourite"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></button>
     </div>
+    <p class="hero-ar ar" lang="ar" dir="rtl">{{AR}}</p>
+    <h1 class="t-tr">{{TR}}</h1>
+    <p class="hero-en t-en">{{EN}}</p>
   </section>
-
-  <section class="name-body">
-    <div class="wrap name-grid">
-      <dl class="name-facts">
-        <div><dt>Arabic</dt><dd class="name-ar-sm" lang="ar" dir="rtl">{{AR}}</dd></div>
-        <div><dt>Transliteration</dt><dd>{{TR}}</dd></div>
-        <div><dt>English meaning</dt><dd>{{EN}}</dd></div>
-        <div><dt>Urdu meaning</dt><dd class="name-ur" lang="ur" dir="rtl">{{UR}}</dd></div>
-        <div><dt>Number</dt><dd>{{N}} of 99, in the order narrated by at-Tirmidhi</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <nav class="name-pager wrap" aria-label="Other Names">
-    <a class="pager-card" href="{{PREV_URL}}" rel="prev"><span class="eyebrow">← Name {{PREV_N}}</span><b>{{PREV_TR}}</b><span>{{PREV_EN}}</span></a>
-    <a class="pager-card next" href="{{NEXT_URL}}" rel="next"><span class="eyebrow">Name {{NEXT_N}} →</span><b>{{NEXT_TR}}</b><span>{{NEXT_EN}}</span></a>
+  <div class="cards">
+    <section class="card t-ur"><h2>Urdu meaning</h2><p class="ur" lang="ur" dir="rtl">{{UR}}</p></section>
+{{EXTRA}}
+  </div>
+  <nav class="pager" aria-label="Other Names">
+    <a class="pill" rel="prev" href="{{PREV_URL}}"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>{{PREV_TR}}</a>
+    <a class="pill fill" rel="next" href="{{NEXT_URL}}">{{NEXT_TR}}<svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></a>
   </nav>
-
-  <section class="final">
-    <div class="wrap">
-      <img class="final-logo" src="/img/logo.png" alt="" width="128" height="128" loading="lazy">
-      <h2>Keep the Names<br>with you.</h2>
-      <p class="lead">Every Name in Arabic calligraphy, with transliteration and English and Urdu meanings. A new Name every day. Free, with no ads.</p>
-      <a class="gp" href="https://play.google.com/store/apps/details?id=com.muzamil.asmaulhusna" rel="noopener" aria-label="Get it on Google Play"><svg aria-hidden="true"><use href="#gp-logo"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
-    </div>
-  </section>
 </main>
-
-{{FOOTER}}
-
-<script src="/js/lenis.min.js" defer></script>
-<script src="/site.js?v={{JSV}}" defer></script>
-</body>
-</html>
