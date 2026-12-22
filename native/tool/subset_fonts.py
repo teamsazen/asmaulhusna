@@ -7,7 +7,7 @@ Run after changing any text in the app (native/) or the website's Urdu:
 Full source fonts are not committed; download them into native/tool/fonts_src/
 (see native/tool/fonts_src/README.md). Writes:
 - native/app/src/main/res/font/: google_sans_*.ttf, harmattan.ttf, nastaleeq.ttf
-- website/public/fonts/: google-sans.woff2, nastaleeq.ttf
+- website/public/fonts/: plus-jakarta-sans.woff2, nastaleeq.ttf
 """
 import pathlib
 import re
@@ -132,13 +132,14 @@ for weight, style in [] if web_only else [(400, "regular"), (600, "semibold"), (
     s.subset(static)
     save(static, app_fonts / f"google_sans_{style}.ttf", sans.stat().st_size)
 
-# The website's keeps the weight axis, 400 to 700.
-web_sans = TTFont(str(sans))
+# The website's Latin font keeps the weight axis, 400 to 700.
+jakarta = src / "PlusJakartaSans[wght].ttf"
+web_sans = TTFont(str(jakarta))
 s = subset.Subsetter(options())
 s.populate(text=ascii_ + "“”‘’—–·…©←→∞ʿāīū")
 s.subset(web_sans)
-web_sans = instancer.instantiateVariableFont(web_sans, {"wght": (400, 700), "opsz": 18, "GRAD": 0})
-save(web_sans, web_fonts / "google-sans.woff2", sans.stat().st_size, "woff2")
+web_sans = instancer.instantiateVariableFont(web_sans, {"wght": (400, 700)})
+save(web_sans, web_fonts / "plus-jakarta-sans.woff2", jakarta.stat().st_size, "woff2")
 
 harmattan = src / "Harmattan-Regular.ttf"
 if not web_only:

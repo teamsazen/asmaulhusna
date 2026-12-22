@@ -1,32 +1,31 @@
 /* Asma'ul Husna: 99 Names, the app's landing page. The Sazen layout (floating glass pill,
-   phones in a real frame, a marquee, a deep card) in the app's own colours and flowers
-   (native/…/ui/Theme.kt, Tulips.kt). */
-@font-face { font-family: "Google Sans"; src: url("/fonts/google-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+   phones in a real frame, a marquee, a deep card) with the app's flowers (native/…/ui/Tulips.kt).
+   Backgrounds, cards, lines and shadows are plain white, black and grey; the app's blue is
+   only for items: buttons, highlights, flowers. */
+@font-face { font-family: "Plus Jakarta Sans"; src: url("/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: "Nastaleeq"; src: url("/fonts/nastaleeq.ttf") format("truetype"); font-display: swap; }
 
 :root {
-  --bg: #F7F4EF; --surface: #FFFFFF; --ink: #10204A; --muted: #51607A; --line: #D8DFED;
-  --accent: #102D9C; --accent-edge: #0B2178; --on-accent: #FFFFFF; --soft: #E4EEFF;
-  --leaf: #006E78; --gold: #AE6A0B; --glow: #E3EBFC;
-  --deep: #0C1838; --deep-hi: #16306F;
-  --glass: rgba(255, 255, 255, .78); --glass-line: rgba(16, 32, 74, .08); --shadow: rgba(16, 32, 74, .24);
+  --bg: #FFFFFF; --surface: #F5F5F5; --ink: #111111; --muted: #5C5C5C; --line: #E3E3E3;
+  --accent: #102D9C; --accent-edge: #0B2178; --on-accent: #FFFFFF;
+  --leaf: #006E78; --gold: #AE6A0B; --deep: #111111;
+  --glass: rgba(255, 255, 255, .78); --glass-line: rgba(0, 0, 0, .08); --shadow: rgba(0, 0, 0, .22);
   --ease: cubic-bezier(.16, 1, .3, 1);
   --gutter: clamp(16px, 3.4vw, 64px); --r-card: clamp(28px, 3.2vw, 44px);
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #080F22; --surface: #121F3D; --ink: #FFFAF0; --muted: #B0C1DE; --line: #2B4168;
-  --accent: #A9C6FF; --accent-edge: #C8DAFF; --on-accent: #081638; --soft: #233965;
-  --leaf: #6ADBDD; --gold: #FFD083; --glow: #142A5C;
-  --deep: #101D3E; --deep-hi: #1B3A85;
-  --glass: rgba(18, 31, 61, .72); --glass-line: rgba(255, 250, 240, .1); --shadow: rgba(0, 0, 0, .6);
+  --bg: #0A0A0A; --surface: #171717; --ink: #FAFAFA; --muted: #B3B3B3; --line: #2E2E2E;
+  --accent: #A9C6FF; --accent-edge: #C8DAFF; --on-accent: #081638;
+  --leaf: #6ADBDD; --gold: #FFD083; --deep: #171717;
+  --glass: rgba(23, 23, 23, .78); --glass-line: rgba(255, 255, 255, .1); --shadow: rgba(0, 0, 0, .6);
   color-scheme: dark;
 }
 :root[data-theme="dark"] .th-light, :root:not([data-theme="dark"]) .th-dark { display: none; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 "Google Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 "Plus Jakarta Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { color: var(--accent-edge); }
@@ -87,13 +86,13 @@ section { padding-block: clamp(48px, 7vw, 100px); }
   display: flex; align-items: center; gap: 14px; width: min(100%, 330px); height: 76px; padding: 0 20px 0 18px; border-radius: 20px; background: var(--surface); color: var(--ink);
   border: 1.5px solid var(--line); text-align: left; text-decoration: none; transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .25s ease;
 }
-.dl-btn:hover { color: var(--ink); transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 16px 32px -20px var(--shadow); }
+.dl-btn:hover { color: var(--ink); transform: translateY(-2px); border-color: var(--muted); box-shadow: 0 16px 32px -20px var(--shadow); }
 .dl-btn:active { transform: scale(.98); }
 .dl-icon { width: 36px; height: 36px; flex: none; }
 .dl-text { display: grid; line-height: 1.2; white-space: nowrap; }
 .dl-text small { font-size: 13.5px; font-weight: 600; color: var(--muted); }
 .dl-text b { font-size: 21px; letter-spacing: -.015em; }
-.dl-arrow { width: 24px; height: 24px; margin-left: auto; color: var(--accent); transition: transform .35s var(--ease); }
+.dl-arrow { width: 24px; height: 24px; margin-left: auto; color: var(--ink); transition: transform .35s var(--ease); }
 .dl-btn:hover .dl-arrow { transform: translateY(3px); }
 
 /* ---------- Phones: real app screens in a real phone frame (scripts/phones.sh) ---------- */
@@ -105,7 +104,7 @@ section { padding-block: clamp(48px, 7vw, 100px); }
 .ticks { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 24px 0 0; padding: 0; list-style: none; font-size: 15px; font-weight: 700; }
 .ticks li { display: inline-flex; align-items: center; gap: 8px; }
 .ticks li::before { content: ""; width: 7px; height: 12px; border: solid var(--leaf); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translateY(-2px); }
-.hero-phones { position: relative; height: clamp(520px, 48vw, 660px); background: radial-gradient(closest-side, var(--glow), transparent); }
+.hero-phones { position: relative; height: clamp(520px, 48vw, 660px); }
 .hero-phones .phone { position: absolute; left: 50%; transition: top .8s var(--ease), width .8s var(--ease), transform .8s var(--ease); }
 .hero-phones [role="button"] { cursor: pointer; }
 .ph-main { width: clamp(230px, 22vw, 310px); }
@@ -141,11 +140,11 @@ section { padding-block: clamp(48px, 7vw, 100px); }
 .deep-card {
   --accent: #A9C6FF; --leaf: #6ADBDD; --gold: #FFD083;
   position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 80px); align-items: center;
-  padding: clamp(36px, 5vw, 76px) clamp(24px, 6vw, 96px); border-radius: var(--r-card); color: #FFFAF0; background: linear-gradient(135deg, var(--deep-hi), var(--deep) 65%);
+  padding: clamp(36px, 5vw, 76px) clamp(24px, 6vw, 96px); border-radius: var(--r-card); color: #FAFAFA; background: var(--deep);
 }
 .deep-card .tulip { left: auto; right: 0; width: 110px; height: 275px; transform: scaleX(-1); }
 .deep-copy, .deep-phone { position: relative; }
-.deep-card .sub { color: #C9D6EF; }
+.deep-card .sub { color: #C4C4C4; }
 .deep-card .chips li { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .16); font-size: 17px; }
 .deep-phone { width: clamp(230px, 23vw, 310px); justify-self: center; }
 

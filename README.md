@@ -46,7 +46,8 @@ screens are opened; the website does not use Firebase. See the
 
 **Arabic** · [Harmattan](https://fonts.google.com/specimen/Harmattan) by SIL International · SIL OFL 1.1<br>
 **Urdu** · [Jameel Noori Nastaleeq](https://urdufonts.net/fonts/jameel-noori-nastaleeq-regular) · Free of charge for Urdu lovers<br>
-**Interface** · [Google Sans](https://fonts.google.com/specimen/Google+Sans) · SIL OFL 1.1
+**Interface** · [Google Sans](https://fonts.google.com/specimen/Google+Sans) · SIL OFL 1.1<br>
+**Website** · [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) · SIL OFL 1.1
 
 <sub>In the app, see Settings → Licences &amp; credits.</sub>
 

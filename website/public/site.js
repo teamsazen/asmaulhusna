@@ -9,7 +9,7 @@
   const stored = () => { try { return localStorage.getItem('theme'); } catch (e) { return null; } };
   const apply = (t) => {
     root.dataset.theme = t;
-    document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#080F22' : '#F7F4EF';
+    document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#0A0A0A' : '#FFFFFF';
     toggle.setAttribute('aria-pressed', String(t === 'dark'));
   };
   apply(root.dataset.theme);
