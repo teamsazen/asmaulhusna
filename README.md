@@ -64,3 +64,33 @@ Asma'ul Husna: 99 Names is fully free. To improve the official app under its nam
 Contributions that make the app better are welcome: a correction with a reliable
 source, better data, or a tested fix. Please read [CONTRIBUTING.md](CONTRIBUTING.md)
 first; it explains what to send and what to write in your pull request.
+
+## More from us
+
+Free and open source, with no ads.
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <a href="https://github.com/teamsazen/rafeeq"><img src=".github/readme/apps/rafeeq.png" alt="Rafeeq app icon" width="96" height="96"></a><br>
+      <a href="https://github.com/teamsazen/rafeeq"><b>Rafeeq</b></a><br>
+      <b>Quran &amp; Prayer Times</b><br><br>
+      Quran, prayer times with adhan, Qibla and Hijri calendar<br><br>
+      <sub>Android · iOS</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <a href="https://github.com/teamsazen/fajrbuddy"><img src=".github/readme/apps/fajrbuddy.png" alt="FajrBuddy app icon" width="96" height="96"></a><br>
+      <a href="https://github.com/teamsazen/fajrbuddy"><b>FajrBuddy</b></a><br>
+      <b>Mission Alarms</b><br><br>
+      A Fajr alarm that stops only when you are truly awake<br><br>
+      <sub>iPhone</sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <a href="https://github.com/teamsazen/urdu-audio-quran"><img src=".github/readme/apps/urdu-audio-quran.png" alt="Urdu Audio Quran app icon" width="96" height="96"></a><br>
+      <a href="https://github.com/teamsazen/urdu-audio-quran"><b>Urdu Audio Quran</b></a><br>
+      <b>Shamshad Ali Khan</b><br><br>
+      Hear the Urdu translation and read each word as it is spoken<br><br>
+      <sub>Android · iOS</sub>
+    </td>
+  </tr>
+</table>
