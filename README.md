@@ -77,8 +77,6 @@ Free and open source, with no ads.
       <a href="https://github.com/teamsazen/rafeeq"><b>Rafeeq</b></a><br>
       <b>Quran &amp; Prayer Times</b><br><br>
       Quran, prayer times with adhan, Qibla and Hijri calendar<br><br>
-      <div align="left">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Source code&nbsp;&nbsp;&nbsp;<a href="https://github.com/teamsazen/rafeeq/tree/main/android"><img src=".github/readme/icons/android.svg" alt="Rafeeq Android source code" title="Rafeeq Android source code" width="30" height="30" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="https://github.com/teamsazen/rafeeq/tree/main/ios"><img src=".github/readme/icons/apple.svg" alt="Rafeeq iOS source code" title="Rafeeq iOS source code" width="30" height="30" align="absmiddle"></a><br><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Links&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://play.google.com/store/apps/details?id=com.satechdev.rafeeqapp"><img src=".github/readme/icons/google-play.svg" alt="Rafeeq on Google Play" title="Rafeeq on Google Play" width="30" height="30" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="https://rafeeq.teamsazen.com"><img src=".github/readme/icons/website.svg" alt="Rafeeq website" title="Rafeeq website" width="30" height="30" align="absmiddle"></a></div>
-      <br>
     </td>
     <td align="center" valign="top" width="33%">
       <br>
@@ -86,8 +84,6 @@ Free and open source, with no ads.
       <a href="https://github.com/teamsazen/fajrbuddy"><b>FajrBuddy</b></a><br>
       <b>Mission Alarms</b><br><br>
       A Fajr alarm that stops only when you are truly awake<br><br>
-      <div align="left">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Source code&nbsp;&nbsp;&nbsp;<a href="https://github.com/teamsazen/fajrbuddy/tree/main/ios"><img src=".github/readme/icons/apple.svg" alt="FajrBuddy iOS source code" title="FajrBuddy iOS source code" width="30" height="30" align="absmiddle"></a><br><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Not on the App Store yet</div>
-      <br>
     </td>
     <td align="center" valign="top" width="33%">
       <br>
@@ -95,8 +91,6 @@ Free and open source, with no ads.
       <a href="https://github.com/teamsazen/urdu-audio-quran"><b>Urdu Audio Quran</b></a><br>
       <b>Shamshad Ali Khan</b><br><br>
       Hear the Urdu translation and read each word as it is spoken<br><br>
-      <div align="left">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Source code&nbsp;&nbsp;&nbsp;<a href="https://github.com/teamsazen/urdu-audio-quran/tree/main/android"><img src=".github/readme/icons/android.svg" alt="Urdu Audio Quran Android source code" title="Urdu Audio Quran Android source code" width="30" height="30" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="https://github.com/teamsazen/urdu-audio-quran/tree/main/ios"><img src=".github/readme/icons/apple.svg" alt="Urdu Audio Quran iOS source code" title="Urdu Audio Quran iOS source code" width="30" height="30" align="absmiddle"></a><br><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Links&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://play.google.com/store/apps/details?id=com.sazen.urdu.audio.quran.transcribed.shamshad.ali.khan"><img src=".github/readme/icons/google-play.svg" alt="Urdu Audio Quran on Google Play" title="Urdu Audio Quran on Google Play" width="30" height="30" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="https://urduquran.teamsazen.com"><img src=".github/readme/icons/website.svg" alt="Urdu Audio Quran website" title="Urdu Audio Quran website" width="30" height="30" align="absmiddle"></a></div>
-      <br>
     </td>
   </tr>
 </table>
